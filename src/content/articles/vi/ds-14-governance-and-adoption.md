@@ -1,5 +1,5 @@
 ---
-title: "Governance và adoption"
+title: "Governance và adoption cho design system"
 date: 2026-05-12
 summary: "Các team model, ai quyết định cái gì, tiêu chí đóng góp lọc ý tưởng từ sớm, và những con số cho biết design system có thật sự được dùng."
 ---

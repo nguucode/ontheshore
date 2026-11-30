@@ -1,5 +1,5 @@
 ---
-title: "Nối design và code"
+title: "Nối design và code trong design system"
 date: 2026-03-17
 summary: "Cách giữ Figma library và code component đi cùng nhau: mỗi loại quyết định một nguồn sự thật, variable khớp với token, và handoff chỉ mô tả chỗ khác hệ."
 ---

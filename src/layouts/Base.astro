@@ -9,9 +9,10 @@ interface Props {
   title?: string; // bỏ trống = trang chủ
   lang: Lang;
   description?: string;
+  published?: Date; // có = trang là bài viết: og:type article + BlogPosting
 }
 
-const { title, lang } = Astro.props;
+const { title, lang, published } = Astro.props;
 const t = T(lang);
 const description = Astro.props.description ?? jobTitle;
 
@@ -27,9 +28,11 @@ const canonical = new URL(path, Astro.site);
 const ogImage = new URL("/og.png", Astro.site);
 
 // Thông tin cho Google (schema.org Person).
+const personId = new URL("/#person", Astro.site);
 const person = {
   "@context": "https://schema.org",
   "@type": "Person",
+  "@id": personId,
   name,
   alternateName: ["Ngưu Nguyễn", "Roland Nguyen"],
   jobTitle,
@@ -38,7 +41,23 @@ const person = {
   email: email.value,
   telephone: phone.href.slice(4),
   address: { "@type": "PostalAddress", addressLocality: "Nha Trang", addressCountry: "VN" },
-  sameAs: contacts.filter((c) => c.href.startsWith("http")).map((c) => c.href),
+  sameAs: [
+    ...contacts.filter((c) => c.href.startsWith("http")).map((c) => c.href),
+    "https://x.com/nguugnik",
+    "https://www.figma.com/@nguunguyen73",
+    "https://github.com/nguucode",
+  ],
+};
+const article = published && {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  headline: title,
+  description,
+  datePublished: published.toISOString().slice(0, 10),
+  inLanguage: lang,
+  url: canonical,
+  image: ogImage,
+  author: { "@id": personId },
 };
 
 // icon: path SVG 24x24, nét 1.5
@@ -62,7 +81,8 @@ const nav = [
     <meta property="og:site_name" content={site} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={published ? "article" : "website"} />
+    {published && <meta property="article:published_time" content={published.toISOString().slice(0, 10)} />}
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content={lang === "en" ? "en_US" : "vi_VN"} />
     <meta property="og:image" content={ogImage} />
@@ -92,6 +112,7 @@ const nav = [
     <link rel="manifest" href="/site.webmanifest" />
     {umamiId && <script is:inline defer src="https://cloud.umami.is/script.js" data-website-id={umamiId} data-domains="ontheshore.biz" />}
     <script type="application/ld+json" set:html={JSON.stringify(person)} />
+    {article && <script type="application/ld+json" set:html={JSON.stringify(article)} />}
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

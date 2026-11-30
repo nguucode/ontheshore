@@ -1,5 +1,5 @@
 ---
-title: "Spacing, sizing and layout"
+title: "Spacing, sizing and layout in a design system"
 date: 2026-01-20
 summary: "The smaller scales that keep an interface consistent: a 4px spacing grid, control tiers, radius, shadow, z-index layers, breakpoints and motion, each as named tokens."
 ---

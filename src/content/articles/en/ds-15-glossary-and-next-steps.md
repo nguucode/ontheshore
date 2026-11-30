@@ -1,5 +1,5 @@
 ---
-title: "Glossary and what to read next"
+title: "Design system glossary and what to read next"
 date: 2026-05-26
 summary: "A three-stage reading path with exercises on public design systems, the systems worth studying, and a glossary of the terms used across the series."
 ---

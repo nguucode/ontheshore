@@ -13,7 +13,7 @@ const t = T(lang);
 const projects = byLang(await getCollection("projects", (p) => import.meta.env.DEV || !p.data.draft), lang).sort(byYear);
 ---
 
-<Base title="Projects" description={t(
+<Base title={t("Case study product design: SaaS, CRM, design system", "Product design case studies: SaaS, CRM, design systems")} description={t(
     "Project UI/UX của Ngưu Nguyễn: design system React, accounting SaaS, CRM bảo hiểm, sàn e-commerce. Problem, role, process, outcome.",
     "UI/UX projects by Ngưu Nguyễn: a React design system, an accounting SaaS, an insurance CRM and an e-commerce platform."
   )} lang={lang}>

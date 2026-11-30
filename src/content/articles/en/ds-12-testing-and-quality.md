@@ -1,5 +1,5 @@
 ---
-title: "Testing and quality gates"
+title: "Testing a design system: quality gates"
 date: 2026-04-14
 summary: "The layers of testing a design system needs, what each layer catches, and how to make CI an actual gate instead of decoration."
 ---

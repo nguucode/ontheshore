@@ -1,5 +1,5 @@
 ---
-title: "Connecting design and code"
+title: "Connecting design and code in a design system"
 date: 2026-03-17
 summary: "How to keep a Figma library and a component codebase in step: one source of truth per decision, variables that mirror tokens, and handoff that only describes what differs."
 ---

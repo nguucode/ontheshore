@@ -1,5 +1,5 @@
 ---
-title: "Theming và mode"
+title: "Theming và mode trong design system"
 date: 2026-03-03
 summary: "Theming là đổi giá trị token mà không đụng tới component. Mode khác theme thế nào, CSS nào làm việc này chạy được, và cái bẫy của theme lồng nhau."
 ---
