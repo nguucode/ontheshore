@@ -1,5 +1,5 @@
 ---
-title: "Spacing, sizing và layout"
+title: "Spacing, sizing và layout trong design system"
 date: 2026-01-20
 summary: "Những thang nhỏ giữ cho giao diện nhất quán: lưới spacing 4px, control tier, radius, shadow, lớp z-index, breakpoint và motion, tất cả thành token có tên."
 ---

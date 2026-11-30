@@ -16,7 +16,7 @@ const { entry } = Astro.props;
 const { Content } = await render(entry);
 ---
 
-<Base title={entry.data.title} description={entry.data.summary} lang={lang}>
+<Base title={entry.data.title} description={entry.data.summary} published={entry.data.date} lang={lang}>
   <p class="faint"><a href={url(lang, "/articles/")}>← Articles</a></p>
 
   <h1>{entry.data.title}</h1>

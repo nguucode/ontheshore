@@ -1,5 +1,5 @@
 ---
-title: "Glossary và đọc gì tiếp"
+title: "Glossary design system và đọc gì tiếp"
 date: 2026-05-26
 summary: "Lộ trình đọc ba giai đoạn kèm bài tập trên các design system công khai, những hệ đáng đọc, và glossary các thuật ngữ dùng trong cả series."
 ---

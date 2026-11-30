@@ -11,9 +11,10 @@ export default defineConfig({
   redirects: {
     "/cv/": "/about/",
     "/vi/cv/": "/vi/about/",
-    // case study TrueProfit từng ẩn danh dưới tên này vài giờ ngày 2026-10-01
-    "/projects/shopify-profit-analytics/": "/projects/trueprofit/",
-    "/vi/projects/shopify-profit-analytics/": "/vi/projects/trueprofit/",
+    // case study TrueProfit từng ẩn danh dưới tên này vài giờ ngày 2026-10-01. TrueProfit đang draft
+    // (trang 404) nên tạm trỏ về danh sách; publish TrueProfit thì trỏ lại /projects/trueprofit/.
+    "/projects/shopify-profit-analytics/": "/projects/",
+    "/vi/projects/shopify-profit-analytics/": "/vi/projects/",
     // AccountKit từng ẩn danh là "Accounting SaaS" (2026-10-01 → 2026-10-31)
     "/projects/accounting-saas/": "/projects/accountkit/",
     "/vi/projects/accounting-saas/": "/vi/projects/accountkit/",

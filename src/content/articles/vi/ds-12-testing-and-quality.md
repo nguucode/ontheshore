@@ -1,5 +1,5 @@
 ---
-title: "Testing và cổng chất lượng"
+title: "Testing design system: cổng chất lượng"
 date: 2026-04-14
 summary: "Các lớp test một design system cần, mỗi lớp bắt loại lỗi gì, và làm sao để CI thật sự chặn được merge thay vì chỉ để trang trí."
 ---

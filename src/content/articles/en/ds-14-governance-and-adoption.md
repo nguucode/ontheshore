@@ -1,5 +1,5 @@
 ---
-title: "Governance and adoption"
+title: "Design system governance and adoption"
 date: 2026-05-12
 summary: "Team models, who decides what, contribution criteria that filter ideas early, and the numbers that show whether a design system is actually used."
 ---

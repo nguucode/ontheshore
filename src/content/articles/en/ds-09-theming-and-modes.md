@@ -1,5 +1,5 @@
 ---
-title: "Theming and modes"
+title: "Theming and modes in a design system"
 date: 2026-03-03
 summary: "Theming changes token values without touching components. The difference between a mode and a theme, the CSS that makes it work, and the nested-theme trap."
 ---
