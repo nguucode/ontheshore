@@ -37,6 +37,11 @@ From there we worked backwards to nine decisions that had to exist before the fi
 
 That brought the hard questions out early, while changing course was still cheap. One of them changed the direction of the product, and it comes up under information architecture.
 
+<figure class="shot">
+  <img src="/projects/fortify/wayfinder.svg" alt="Wayfinder map for Fortify: nine tickets in three columns, two research tickets, five grilling tickets and two prototype tickets, all feeding the destination: the information architecture and every user story stored as data in the repo" loading="lazy" />
+  <figcaption>One kind of ticket per question: research to learn the business, grilling to choose a direction, prototype when it had to be seen.</figcaption>
+</figure>
+
 ## From the CEO to the developers
 
 The process had five steps, repeated for six months.
@@ -48,6 +53,11 @@ The process had five steps, repeated for six months.
 5. Hand over. The two developers received the repo: a working front-end with the spec right next to the code. Their part was everything behind the interface.
 
 Handoffs usually break where nobody drew anything: what an empty table shows, who is allowed to cancel a policy. In Fortify those answers were in the stories before any screen existed, so when a developer asked, the answer was already in the repo. The app also has a Product menu that reads the spec files directly; from any screen you can trace back to the story that produced it.
+
+<figure class="shot">
+  <img src="/projects/fortify/ceo-to-dev.svg" alt="Five steps in a row: the CEO and designer write the rule down, the designer writes stories with acceptance criteria, the designer writes the design direction, Claude Code builds in batches and Impeccable reviews against the direction, developers receive the repo; a red loop from the build step back to the stories says a vague story is fixed in the story, not on the screen" loading="lazy" />
+  <figcaption>Five steps, repeated for every batch.</figcaption>
+</figure>
 
 ## Checking what AI produced
 
@@ -64,24 +74,28 @@ The automated layers caught a stage bar painted in the action blue, a column cut
 
 A clear story got built right the first time. A vague one was paid for in review, and that cost far more than rewriting the story properly.
 
+<figure class="shot">
+  <img src="/projects/fortify/review-layers.svg" alt="Six review layers in a row, each with what it catches: spec check, tests first, design review, accessibility scan, code review, and the designer, who catches decisions the spec never made" loading="lazy" />
+  <figcaption>The last layer is the only one that is not automated.</figcaption>
+</figure>
+
 ## Information architecture
 
 The first research pass found that US agencies already run policies, terms and commission in an agency management system, and nobody wants a second copy to reconcile. So Fortify does not rebuild that part. Policies appear read-only, with a mark showing the last sync. Fortify handles the work around the policy: leads, opportunities and quotes, renewals as work with a deadline, service requests, certificates of insurance, and claims.
 
 The sitemap follows how agency staff organise their day, not how the database stores tables.
 
-```
-Today · Inbox
-Customers    Accounts · Contacts · Leads
-Sales        Pipeline · X-dates
-Book         Policies · Renewals · Service · Certificates · Claims
-Work         Tasks · Calendar
-Insights     Reports
-Product · Settings
-Top bar:     Office · Search (⌘K) · Notifications · Account
-```
+<figure class="shot">
+  <img src="/projects/fortify/sitemap.svg" alt="Fortify sitemap: a top bar with office, search, notifications and account; Today and Inbox; five groups Customers, Sales, Book, Work and Insights with their pages; Product and Settings at the foot; four roles pointing to where they work: Admin to Settings, Producer to Sales, Account Manager to Book, Principal to Insights" loading="lazy" />
+  <figcaption>Each role starts its day in a different group.</figcaption>
+</figure>
 
 Four roles share the sitemap, and each sees its own part. Producers sell and open Pipeline every day. Account Managers look after customers during the term, in Service and Renewals. The Principal owns the agency and reads Reports across the office. Admins handle configuration. Each role gets its own Today screen, built from one shared set of components.
+
+<figure class="shot">
+  <img src="/projects/fortify/object-model.svg" alt="Object model: a Lead qualifies into an Account, which has many Contacts, Opportunities and Service requests; an Opportunity has Quotes per carrier, and a won quote creates a bound Term; Policies are read-only, synced from the agency management system, and have Terms; a Term leads to a Renewal before expiry; a Service request can carry a Certificate or a Claim" loading="lazy" />
+  <figcaption>Policy stays in the agency system; Fortify reads it and works around it.</figcaption>
+</figure>
 
 The customers are Vietnamese, but the interface defaults to English. Fortify's users are agency staff who work in the US, deal with US carriers and follow state law. The terms, the paperwork and the names of policy types are all in English. A Vietnamese interface would make them translate back every time they talked to a carrier.
 

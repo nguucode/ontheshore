@@ -37,6 +37,11 @@ Từ đích, nhóm lần ngược ra chín quyết định phải có trước m
 
 Câu hỏi khó vì thế lộ ra sớm, lúc sửa còn rẻ. Có một câu đổi hẳn hướng sản phẩm, kể ở phần kiến trúc thông tin.
 
+<figure class="shot">
+  <img src="/projects/fortify/wayfinder.vi.svg" alt="Bản đồ wayfinder của Fortify: chín ticket xếp ba cột, hai ticket research, năm ticket grilling và hai ticket prototype, cùng dẫn về đích: kiến trúc thông tin và toàn bộ user story lưu dạng dữ liệu trong repo" loading="lazy" />
+  <figcaption>Mỗi loại câu hỏi một loại ticket: research để hiểu nghiệp vụ, grilling để chọn hướng, prototype khi phải nhìn thấy mới chốt được.</figcaption>
+</figure>
+
 ## Từ CEO đến lập trình viên
 
 Quy trình gồm năm bước, lặp lại suốt sáu tháng.
@@ -48,6 +53,11 @@ Quy trình gồm năm bước, lặp lại suốt sáu tháng.
 5. Bàn giao. Hai lập trình viên nhận repo: front-end chạy được, spec nằm ngay cạnh code. Phần của họ là phía sau giao diện.
 
 Bàn giao hay vỡ ở những chỗ không ai vẽ: bảng trống thì hiện gì, ai được huỷ một hợp đồng. Ở Fortify, mấy chỗ ấy đã nằm trong story từ trước khi có màn hình, dev hỏi thì mở repo là thấy. Trong app còn có menu Product đọc thẳng các file spec; đang ở màn hình nào cũng lần được về story sinh ra nó.
+
+<figure class="shot">
+  <img src="/projects/fortify/ceo-to-dev.vi.svg" alt="Năm bước nối nhau: CEO và designer viết quy định ra chữ, designer viết story có tiêu chí nghiệm thu, designer viết định hướng thiết kế, Claude Code dựng theo đợt và Impeccable review theo định hướng, lập trình viên nhận repo; vòng đỏ từ bước dựng quay về bước story: story mơ hồ thì sửa story, không sửa màn hình" loading="lazy" />
+  <figcaption>Năm bước, lặp lại ở mọi đợt dựng.</figcaption>
+</figure>
 
 ## Kiểm những gì AI làm ra
 
@@ -64,24 +74,28 @@ Các lớp tự động bắt được thanh giai đoạn tô nhầm màu xanh h
 
 Story viết rõ thì AI dựng đúng ngay lần đầu. Story viết mơ hồ thì trả giá ở vòng review, đắt hơn nhiều so với ngồi viết lại cho rõ.
 
+<figure class="shot">
+  <img src="/projects/fortify/review-layers.vi.svg" alt="Sáu lớp kiểm xếp hàng ngang, mỗi lớp ghi bắt được gì: kiểm spec, test viết trước, review thiết kế, quét accessibility, review code, và lớp cuối là designer, bắt những quyết định spec chưa đưa ra" loading="lazy" />
+  <figcaption>Lớp cuối là lớp duy nhất không tự động.</figcaption>
+</figure>
+
 ## Kiến trúc thông tin
 
 Research đợt đầu ghi nhận: đại lý ở Mỹ đã quản lý hợp đồng, kỳ hạn và hoa hồng trong phần mềm quản lý đại lý, và không ai muốn giữ thêm bản thứ hai để ngồi dò cho khớp. Fortify vì vậy không làm lại phần ấy. Hợp đồng hiển thị dạng chỉ đọc, kèm dấu lần đồng bộ gần nhất. Fortify lo phần việc quanh hợp đồng: lead, cơ hội bán và báo giá, tái tục như một đầu việc có hạn, yêu cầu dịch vụ, giấy chứng nhận bảo hiểm, bồi thường.
 
 Sitemap chia theo cách nhân viên đại lý sắp ngày làm việc, không theo bảng trong cơ sở dữ liệu.
 
-```
-Today · Inbox
-Khách hàng   Accounts · Contacts · Leads
-Bán hàng     Pipeline · X-dates
-Hợp đồng     Policies · Renewals · Service · Certificates · Claims
-Công việc    Tasks · Calendar
-Phân tích    Reports
-Product · Settings
-Thanh trên:  Office · Tìm kiếm (⌘K) · Thông báo · Tài khoản
-```
+<figure class="shot">
+  <img src="/projects/fortify/sitemap.vi.svg" alt="Sitemap của Fortify: thanh trên có Office, tìm kiếm, thông báo và tài khoản; Today và Inbox; năm nhóm Khách hàng, Bán hàng, Hợp đồng, Công việc, Phân tích cùng các trang; Product và Settings ở chân; bốn vai trỏ tới nơi họ làm việc: Admin tới Settings, Producer tới Bán hàng, Account Manager tới Hợp đồng, Principal tới Phân tích" loading="lazy" />
+  <figcaption>Mỗi vai bắt đầu ngày làm việc ở một nhóm khác nhau.</figcaption>
+</figure>
 
 Bốn vai dùng chung sitemap, mỗi vai thấy một phần. Producer bán hàng, ngày nào cũng mở Pipeline. Account Manager chăm khách trong kỳ, làm ở Service và Renewals. Principal là chủ đại lý, xem Reports và số liệu cả văn phòng. Admin lo cấu hình. Màn Today của mỗi vai một khác, dựng chung từ một bộ thành phần.
+
+<figure class="shot">
+  <img src="/projects/fortify/object-model.vi.svg" alt="Object model: Lead qualify thành Account; Account có nhiều Contact, Opportunity và Service request; Opportunity có Quote theo từng hãng, quote thắng tạo Term đã ký; Policy chỉ đọc, đồng bộ từ phần mềm quản lý đại lý, và có nhiều Term; Term sinh Renewal trước ngày hết hạn; Service request có thể kèm Certificate hoặc Claim" loading="lazy" />
+  <figcaption>Policy nằm ở phần mềm của đại lý; Fortify đọc nó và lo phần việc xung quanh.</figcaption>
+</figure>
 
 Khách mua bảo hiểm là người Việt, nhưng giao diện mặc định tiếng Anh. Người dùng Fortify là nhân viên đại lý, làm việc ở Mỹ, giao dịch với hãng bảo hiểm Mỹ, theo luật từng bang. Thuật ngữ, giấy tờ, tên các loại hợp đồng đều bằng tiếng Anh. Dịch giao diện ra tiếng Việt thì lúc làm việc với hãng, họ lại phải dịch ngược.
 
