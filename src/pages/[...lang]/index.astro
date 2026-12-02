@@ -18,8 +18,8 @@ const t = T(lang);
 const projects = byLang(await getCollection("projects", (p) => !p.data.draft), lang)
   .sort(byYear);
 
-// Có lượt dùng xếp trước, theo số lượt dùng.
-const products = [...all].sort((a, b) => (b.uses ?? 0) - (a.uses ?? 0)).slice(0, 3);
+// Danh sách Products ở trang chủ: chọn tay, đúng thứ tự này.
+const products = ["Marram", "Circle Charts", "Kusabimaru"].map((n) => all.find((it) => it.name === n)!);
 
 // Featured: 5 slide cùng khung: tag nền tảng, kicker "loại · chi tiết", mô tả 120–150 ký tự, một số liệu.
 type Slide = {
@@ -38,8 +38,8 @@ const app = all.find((it) => it.price && it.href)!;
 const shot = all.find((it) => it.name === "ShoreShot")!;
 const accountkit = projects.find((p) => p.slug === "accountkit")!;
 const marram = projects.find((p) => p.slug === "marram")!;
-// project đã nằm ở slide Featured thì không lặp lại ở danh sách Projects
-const homeProjects = projects.filter((p) => p !== accountkit && p !== marram).slice(0, 3);
+// Danh sách Projects ở trang chủ: chọn tay, vẫn xếp theo năm.
+const homeProjects = projects.filter((p) => ["accountkit", "designops", "fortify"].includes(p.slug));
 const slides: Slide[] = [
   {
     tag: "Figma Community",
