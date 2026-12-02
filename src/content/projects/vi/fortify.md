@@ -3,7 +3,7 @@ title: "Fortify - Insurance CRM"
 role: "Senior UI/UX Designer"
 year: "2025"
 summary: "CRM cho một đại lý bảo hiểm khởi nghiệp của người Việt ở Mỹ. Bốn người làm trong sáu tháng, AI dựng theo spec, mọi thứ AI làm ra qua sáu lớp kiểm."
-cover: "/projects/accountkit/fortify.png"
+cover: "/projects/fortify/cover.jpg"
 facts:
   Năm: "2025"
   Thời gian: "6 tháng"
