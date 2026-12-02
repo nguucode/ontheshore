@@ -678,9 +678,9 @@ hr {
   margin-bottom: 1.1rem;
 }
 
-/* mọi slide cùng khung (tỉ lệ ảnh Circle Charts) để chiều cao không nhảy; ảnh nền trong suốt thì contain */
+/* mọi slide cùng khung 16:9 (tỉ lệ cover project) để chiều cao không nhảy; thumb nền trong suốt thì contain */
 .feature-slide .feature-media {
-  aspect-ratio: 1494 / 960;
+  aspect-ratio: 16 / 9;
   object-fit: contain;
 }
 
