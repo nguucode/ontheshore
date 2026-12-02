@@ -648,28 +648,6 @@ hr {
   from { opacity: 0.4; transform: scale(1.04); }
 }
 
-/* project chưa có ảnh: poster chữ trên nền accent */
-.poster {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 2rem;
-  background: var(--accent);
-  color: var(--bg);
-}
-
-.poster strong {
-  font-size: clamp(2.5rem, 6vw, 5.5rem);
-  font-weight: 500;
-  letter-spacing: -0.035em;
-  line-height: 1;
-}
-
-.poster span {
-  font-size: 0.85rem;
-  opacity: 0.75;
-}
-
 .feature-title {
   font-size: 2.3rem;
   font-weight: 500;
