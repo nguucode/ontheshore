@@ -10,7 +10,7 @@ facts:
   Thời gian: "3 năm, ship theo quý"
 cover: "/projects/cross-border-marketplace/cover.svg"
 order: 5
-draft: false
+draft: true # ẩn tạm, đổi lại false để hiện
 ---
 
 Quyết định then chốt là gắn mọi quy tắc theo quốc gia vào sản phẩm thay vì vào quốc gia, sau khi seller trong vòng MVP test không quản lý nổi danh mục được tổ chức theo chiều ngược lại.

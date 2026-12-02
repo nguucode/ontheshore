@@ -10,7 +10,7 @@ facts:
   Duration: "3 years, shipped quarterly"
 cover: "/projects/cross-border-marketplace/cover.svg"
 order: 5
-draft: false
+draft: true # ẩn tạm, đổi lại false để hiện
 ---
 
 The key decision was to hang every country-specific rule on the product rather than on the country, after sellers in the MVP test could not manage a catalogue organised the other way round.
