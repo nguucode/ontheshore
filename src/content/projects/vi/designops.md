@@ -3,6 +3,7 @@ title: "DesignOps - Xây một team design"
 role: "Lead Product Designer"
 year: "2024"
 summary: "Cách tôi xây team design từ một mình tôi lên khoảng tám người trong một năm, lấy framework DesignOps của NN/g làm bản đồ cho con người, quy trình và tác động."
+cover: "/projects/designops/cover.jpg"
 facts:
   Năm: "2024"
   Thời gian: "Khoảng 1 năm"

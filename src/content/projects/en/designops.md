@@ -3,6 +3,7 @@ title: "DesignOps - Building a design team"
 role: "Lead Product Designer"
 year: "2024"
 summary: "How I grew a design team from just me to about eight people in a year, using the NN/g DesignOps framework as my map for people, process and the impact we made."
+cover: "/projects/designops/cover.jpg"
 facts:
   Year: "2024"
   Duration: "About 1 year"
