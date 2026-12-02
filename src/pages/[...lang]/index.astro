@@ -7,7 +7,7 @@ import nhaTrang from "../../assets/nha-trang.jpg";
 import { getCollection } from "astro:content";
 import { byYear } from "../../data/projects";
 import { byLang, getLang, langPaths, T, url } from "../../i18n";
-import { all, compact, topByUses, totalFree, totalUses } from "../../data/products";
+import { all, compact, totalFree, totalUses } from "../../data/products";
 import { email, linkedin, phone } from "../../data/contact";
 
 export const getStaticPaths = langPaths;
@@ -21,7 +21,7 @@ const projects = byLang(await getCollection("projects", (p) => !p.data.draft), l
 // Danh sách Products ở trang chủ: chọn tay, đúng thứ tự này.
 const products = ["Marram", "Circle Charts", "Kusabimaru"].map((n) => all.find((it) => it.name === n)!);
 
-// Featured: 5 slide cùng khung: tag nền tảng, kicker "loại · chi tiết", mô tả 120–150 ký tự, một số liệu.
+// Featured: 4 slide cùng khung: tag, kicker "loại · chi tiết", mô tả 120–150 ký tự, một số liệu.
 type Slide = {
   tag: string;
   kicker: string;
@@ -30,17 +30,56 @@ type Slide = {
   stat: { value: string; unit: string };
   href: string;
   cta: string;
-  thumb?: ImageMetadata;
-  poster?: { top: string; bottom: string };
+  thumb?: ImageMetadata; // ảnh sản phẩm (astro:assets)
+  cover?: string; // cover project trong public/
 };
-const top = topByUses[0];
-const app = all.find((it) => it.price && it.href)!;
-const shot = all.find((it) => it.name === "ShoreShot")!;
-const accountkit = projects.find((p) => p.slug === "accountkit")!;
-const marram = projects.find((p) => p.slug === "marram")!;
+const top = all.find((it) => it.name === "Circle Charts")!;
+const project = (slug: string) => projects.find((p) => p.slug === slug)!;
+const marram = project("marram");
+const fortify = project("fortify");
+const designops = project("designops");
 // Danh sách Projects ở trang chủ: chọn tay, vẫn xếp theo năm.
 const homeProjects = projects.filter((p) => ["accountkit", "designops", "fortify"].includes(p.slug));
 const slides: Slide[] = [
+  {
+    tag: "React + Figma",
+    kicker: `Project · ${marram.data.year}`,
+    title: "Marram",
+    desc: t(
+      "Design system cho React tôi dựng lại công khai, lấy code làm nguồn token duy nhất để Figma đi theo, nên design và code không lệch nhau nữa.",
+      "A React design system I rebuilt in public, with code as the only source of tokens and Figma following, so design and code cannot drift apart."
+    ),
+    stat: { value: "6", unit: t("tuần, mã nguồn mở", "weeks, open source") },
+    href: url(lang, `/projects/${marram.slug}/`),
+    cta: t("Xem project", "View the project"),
+    cover: marram.data.cover,
+  },
+  {
+    tag: t("CRM bảo hiểm", "Insurance CRM"),
+    kicker: `Project · ${fortify.data.year}`,
+    title: "Fortify",
+    desc: t(
+      "CRM cho một đại lý bảo hiểm khởi nghiệp của người Việt ở Mỹ. AI dựng theo spec, còn mọi thứ AI làm ra đều phải qua sáu lớp kiểm.",
+      "A CRM for a Vietnamese insurance agency startup in the US. AI built it from the spec, and everything it produced went through six layers of checks."
+    ),
+    stat: { value: "4", unit: t("người, 6 tháng ra MVP", "people, 6 months to MVP") },
+    href: url(lang, `/projects/${fortify.slug}/`),
+    cta: t("Xem project", "View the project"),
+    cover: fortify.data.cover,
+  },
+  {
+    tag: "DesignOps",
+    kicker: `Project · ${designops.data.year}`,
+    title: t("Xây một team design", "Building a design team"),
+    desc: t(
+      "Cách tôi xây team design từ một mình lên khoảng tám người trong một năm, lấy framework DesignOps của NN/g làm bản đồ cho con người và quy trình.",
+      "How I grew a design team from just me to about eight people in a year, with the NN/g DesignOps framework as my map for people and process."
+    ),
+    stat: { value: "27", unit: t("item DesignOps trong bản demo", "DesignOps items in the live demo") },
+    href: url(lang, `/projects/${designops.slug}/`),
+    cta: t("Xem project", "View the project"),
+    cover: designops.data.cover,
+  },
   {
     tag: "Figma Community",
     kicker: t("Template · miễn phí", "Template · free"),
@@ -53,58 +92,6 @@ const slides: Slide[] = [
     href: top.href!,
     cta: t("Xem trên Figma", "Open in Figma"),
     thumb: top.thumb,
-  },
-  {
-    tag: app.kind!,
-    kicker: `App · ${app.price}`,
-    title: app.name,
-    desc: t(
-      "Đặt ảnh chụp màn hình hoặc frame Figma lên thiết bị 3D thật, xoay tới góc ưng ý, xuất PNG nền trong suốt. Web app đã chạy, plugin đang chờ duyệt.",
-      "Put a screenshot or a Figma frame on a real 3D device, turn it to any angle and export a transparent PNG. Web app live, Figma plugin in review."
-    ),
-    stat: { value: "50", unit: t("lượt xuất đầu miễn phí", "free exports to start") },
-    href: app.href!,
-    cta: t("Xem sản phẩm", "View the product"),
-    thumb: app.thumb,
-  },
-  {
-    tag: shot.kind!,
-    kicker: t("App · miễn phí", "App · free"),
-    title: shot.name,
-    desc: t(
-      "Chụp màn hình, chú thích bằng khung, chữ hoặc bút, rồi copy hoặc dán thẳng vào app đang dùng. Chạy nền ở thanh menu macOS, khay hệ thống Windows.",
-      "Capture your screen, mark it up with shapes, text or a pen, then copy it or paste it straight into the app you were using. Runs from the menu bar."
-    ),
-    stat: { value: "3", unit: t("kiểu chụp: vùng, cửa sổ, cả màn hình", "capture modes: area, window, full screen") },
-    href: shot.href!,
-    cta: t("Xem trang app", "Visit the site"),
-    thumb: shot.thumb,
-  },
-  {
-    tag: t("SaaS kế toán", "Accounting SaaS"),
-    kicker: `Project · ${accountkit.data.year}`,
-    title: accountkit.data.title,
-    desc: t(
-      "Design system, thiết kế sản phẩm và quy trình làm việc với Claude Code cho SaaS kế toán ở Úc, để CEO tự làm prototype thể hiện ý tưởng.",
-      "A design system, product design and a Claude Code workflow for an Australian accounting SaaS, so the CEO can build a prototype to show an idea."
-    ),
-    stat: { value: "6", unit: t("tháng, team 7 người", "months, team of 7") },
-    href: url(lang, `/projects/${accountkit.slug}/`),
-    cta: t("Xem project", "View the project"),
-    poster: { top: accountkit.data.year, bottom: accountkit.data.role },
-  },
-  {
-    tag: "React + Figma",
-    kicker: `Project · ${marram.data.year}`,
-    title: "Marram",
-    desc: t(
-      "Design system cho React tôi dựng lại công khai, lấy code làm nguồn token duy nhất để Figma đi theo, nên design và code không lệch nhau nữa.",
-      "A React design system I rebuilt in public, with code as the only source of tokens and Figma following, so design and code cannot drift apart."
-    ),
-    stat: { value: "6", unit: t("tuần, mã nguồn mở", "weeks, open source") },
-    href: url(lang, `/projects/${marram.slug}/`),
-    cta: t("Xem project", "View the project"),
-    poster: { top: marram.data.year, bottom: marram.data.role },
   },
 ];
 
@@ -190,12 +177,7 @@ for (const sl of slides) {
                 alt={sl.title}
               />
             ) : (
-              /* chưa có ảnh: poster chữ nền accent */
-              <div class="feature-media poster" aria-hidden="true">
-                <span class="num">{sl.poster?.top}</span>
-                <strong>{sl.title}</strong>
-                <span>{sl.poster?.bottom}</span>
-              </div>
+              <img class="feature-media" src={sl.cover} alt={sl.title} width="1600" height="900" loading="lazy" decoding="async" />
             )}
           </article>
         ))
