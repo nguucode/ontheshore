@@ -1,49 +1,99 @@
 ---
 title: "Fortify - Insurance CRM"
 role: "Senior UI/UX Designer"
-year: "2023"
-summary: "CRM cho một đại lý bảo hiểm ở Mỹ, tôi đi từ research nghiệp vụ tới front-end chạy được trong ba ngày cùng Claude Code: viết đủ 201 user story trước, rồi dựng hết."
+year: "2025"
+summary: "CRM cho một đại lý bảo hiểm khởi nghiệp của người Việt ở Mỹ. Bốn người làm trong sáu tháng, AI dựng theo spec, mọi thứ AI làm ra qua sáu lớp kiểm."
 cover: "/projects/accountkit/fortify.png"
 facts:
-  Năm: "2023"
-  Thời gian: "3 ngày"
+  Năm: "2025"
+  Thời gian: "6 tháng"
   Vai trò: "Senior UI/UX Designer"
-  Team: "Một mình, cùng Claude Code"
+  Team: "1 lead, 1 designer, 2 fullstack"
+  Quy trình: "Wayfinder, AI dựng theo spec"
   Công cụ: "Claude Code, Impeccable, React"
   Demo: "https://crm.ontheshore.biz"
-  Mã nguồn: "https://github.com/nguucode/fortify"
+  Figma: "https://www.figma.com/design/ih4jWNE0Hdl5CyKJhlr6c8/Fortify---CRM"
 order: 3
 draft: false
 ---
 
-Phần lớn những gì tôi làm cho sản phẩm enterprise đều nằm dưới NDA, nên tôi kể được mà không bao giờ cho xem được. Fortify là cách tôi giải quyết chuyện đó. Tôi chọn một lĩnh vực chưa từng làm: một đại lý bảo hiểm độc lập ở Mỹ, bán bảo hiểm nhà, xe và doanh nghiệp qua khoảng mười hãng. Rồi tôi tự đặt một luật: **viết xong cả sản phẩm trước khi dựng bất kỳ màn hình nào, sau đó để Claude Code dựng từ chính những gì tôi đã viết.** Ba ngày sau, đại lý đó có một CRM chạy được trên dữ liệu giả lập, ai cũng mở ra xem được.
+Năm 2025, một công ty khởi nghiệp của người Việt mở đại lý bảo hiểm tại Mỹ, bán cho chính cộng đồng người Việt bên ấy. Trước khi có dòng code nào, CEO đã đem ý tưởng đi trình bày với vài đối tác. Phản hồi tốt, đủ để công ty quyết làm nhanh. Yêu cầu giao xuống gói trong một câu: ra MVP sớm nhất có thể.
 
-## Học một nghề mình chưa biết gì
+Thời hạn sáu tháng. Nhân sự bốn người: một trưởng nhóm, một designer là tôi, hai lập trình viên fullstack. Sản phẩm là một CRM cho nhân viên đại lý, đặt tên Fortify.
 
-Tôi bắt đầu đúng như khi nhận một dự án thật: tìm hiểu đại lý làm việc thế nào. Hai lượt research đi qua quy trình hằng ngày từ lead tới báo giá, ký hợp đồng, phục vụ khách và tái tục, cùng cách các CRM và hệ thống quản lý đại lý hiện có sắp xếp màn hình. Tôi dựa vào nguồn gốc như cơ quan quản lý bảo hiểm của từng bang, hiệp hội đại lý độc lập và tài liệu hướng dẫn của các hệ thống quản lý đại lý lớn, và đánh dấu rõ chỗ nào là tôi suy luận chứ không phải trích nguồn.
+## Cách làm
 
-Research đổi hướng sản phẩm trước khi tôi vẽ gì. Đại lý vốn đã quản lý policy, kỳ hạn và hoa hồng trong một hệ thống quản lý đại lý, và không ai muốn giữ thêm một bản thứ hai cho khớp. Nên Fortify không tìm cách thay hệ thống đó. **Nó đứng cạnh, hiển thị policy ở dạng chỉ đọc kèm dấu đã đồng bộ, và lo phần việc xung quanh:** lead, cơ hội bán và báo giá, tái tục như một đầu việc, yêu cầu dịch vụ, chứng nhận bảo hiểm và bồi thường.
+Khối việc thì nhiều. Một hợp đồng bảo hiểm đi qua ngần ấy chặng: lead, cơ hội bán, báo giá, ký, phục vụ trong kỳ, rồi tái tục trước ngày hết hạn. Chặng nào cũng có người phụ trách, có quy định riêng, có quy định còn khác nhau giữa các bang. Làm theo lối cũ, thiết kế xong mới chuyển lập trình, lập trình xong mới đưa CEO duyệt, thì hết sáu tháng may ra được một vòng.
 
-## Viết sản phẩm ra trước khi vẽ
+Ngay tuần đầu, nhóm thống nhất dùng AI ở mọi khâu dùng được, còn quyết định thì người làm. Công việc tổ chức theo wayfinder, kể ở phần dưới.
 
-Trước màn hình đầu tiên, tôi chốt object model, bốn role (Producer, Account Manager, Principal và Admin) cùng quyền của từng role, và sitemap. Từ đó backlog thành 16 epic và 201 user story, story nào cũng có acceptance criteria và đủ trạng thái trống, đang tải, lỗi, cộng thêm khoảng 45 luật nghiệp vụ có ghi nguồn. Texas và Florida có luật riêng cho những chuyện như khi nào đại lý được nhắn tin cho khách, và những luật đó cũng được viết thành luật, không để thành phỏng đoán nằm trong một màn hình nào đó.
+Vai của tôi cũng khác mọi khi. Tôi ngồi với CEO để chốt nghiệp vụ, ngồi với hai bạn lập trình để chốt cách dựng, và tự viết front-end. Prototype đưa CEO xem với code giao cho dev là một, không ai phải dựng lại từ hình.
 
-Spec nằm ngay trong sản phẩm. Fortify có menu Product đọc chính các file đó, hiện sitemap, object model, role, glossary và từng story kèm trạng thái. Người review có thể đối chiếu bất kỳ màn hình nào với story sinh ra nó mà không phải rời app.
+## Vẽ bản đồ trước
 
-## Hai quyết định định hình các màn hình
+Wayfinder bắt đầu từ đích. Đích của Fortify viết thành một đoạn: kiến trúc thông tin và toàn bộ user story của MVP, lưu dạng dữ liệu có cấu trúc trong repo, để thiết kế và lập trình cùng dựa vào một nguồn.
 
-- **Ngày hết hạn là trục của công việc.** Đại lý sống theo ngày mỗi policy kết thúc, nên mỗi dòng trong danh sách Accounts có một dải mười hai tháng cho thấy các kỳ hạn hết vào lúc nào. Producer lướt một trang khách là thấy ba tháng tái tục sắp tới, không cần mở gì.
-- **Một màu xanh, chỉ dành cho hành động.** Giao diện mượn ngữ pháp của một dashboard cho developer: bề mặt yên tĩnh, bảng dày và một màu nhấn duy nhất. Xanh nghĩa là "bạn bấm được ở đây"; trạng thái, rủi ro và giai đoạn dùng cách thể hiện khác, nên một màn hình đầy dữ liệu vẫn có một bước tiếp theo rõ ràng.
+Từ đích, nhóm lần ngược ra chín quyết định phải có trước màn hình đầu tiên: object model, ma trận phân quyền, sitemap, cách chia epic, định dạng spec, dữ liệu mẫu, cùng vài việc nhỏ hơn. Mỗi quyết định là một ticket. Ticket cần hiểu nghiệp vụ thì kèm một đợt research. Ticket cần chọn hướng thì qua một buổi grilling: AI hỏi vặn từng giả định, hỏi tới khi CEO hoặc tôi trả lời gọn trong một câu, hoặc nhận là chưa biết.
 
-## Dựng cùng Claude Code
+Câu hỏi khó vì thế lộ ra sớm, lúc sửa còn rẻ. Có một câu đổi hẳn hướng sản phẩm, kể ở phần kiến trúc thông tin.
 
-Tôi chia story thành từng đợt build và cho mỗi đợt chạy qua Claude Code cùng Impeccable, một skill design review lại màn hình đã dựng theo một hướng thiết kế viết sẵn. Các luật nghiệp vụ như "chốt được cơ hội thì tạo kỳ hạn đã ký, chờ hệ thống của đại lý" được viết test trước, và dự án kết thúc với 168 test pass cùng lượt quét accessibility tự động (WCAG 2.2 AA) sạch trên mọi route đã quét, cả desktop lẫn mobile.
+## Từ CEO đến lập trình viên
 
-AI không làm đúng hết. Các vòng review và chính tôi bắt được thanh giai đoạn dùng sai màu xanh, cột bị cắt khi ghim sidebar, logo sai ở header; một số story cần những quyết định mà spec không nói tới, chẳng hạn ai được gộp hai account. Những quyết định đó là việc của tôi, và tôi ghi lại từng cái kèm lý do. **Tốc độ đến từ spec chứ không đến từ model:** story nào rõ thì Claude Code dựng đúng ngay lần đầu, story nào mơ hồ thì tôi trả giá ở vòng review.
+Quy trình gồm năm bước, lặp lại suốt sáu tháng.
 
-## Điều một bản demo không chứng minh được
+1. Làm việc với CEO. Buổi nào cũng phải ra một thứ viết thành chữ: một quy định nghiệp vụ, một câu trả lời cho ticket, hoặc một user story. Chưa viết ra thì chưa vẽ.
+2. Viết story. Backlog chốt ở 16 epic, 201 user story. Story nào cũng có tiêu chí nghiệm thu và đủ ba trạng thái trống, đang tải, lỗi. Khoảng 45 quy định nghiệp vụ tách ra một file riêng, quy định nào cũng ghi nguồn.
+3. Viết định hướng thiết kế. Một trang nói rõ giao diện thuộc loại gì, màu dùng vào việc gì, số hiển thị ra sao, và một chi tiết nhận diện màn hình nào cũng phải có. Các vòng review về sau đều lấy trang này làm chuẩn.
+4. Dựng theo đợt. Story chia thành từng đợt. Claude Code dựng màn hình từ story và quy định; Impeccable, một skill review thiết kế, so kết quả với bản định hướng.
+5. Bàn giao. Hai lập trình viên nhận repo: front-end chạy được, spec nằm ngay cạnh code. Phần của họ là phía sau giao diện.
 
-Fortify chưa từng gặp một đại lý thật. Dữ liệu là sinh ra, tích hợp là giả lập, và chưa ai dùng nó giữa mùa tái tục căng thẳng, nên tôi không thể nói nó giúp ai làm việc tốt hơn. Điều nó cho thấy là cách tôi làm một sản phẩm enterprise mà tôi được phép chia sẻ: research trước, một bản spec mà team có thể dựng theo, và AI dùng để dựng spec đó chứ không thay cho phần suy nghĩ đằng sau.
+Bàn giao hay vỡ ở những chỗ không ai vẽ: bảng trống thì hiện gì, ai được huỷ một hợp đồng. Ở Fortify, mấy chỗ ấy đã nằm trong story từ trước khi có màn hình, dev hỏi thì mở repo là thấy. Trong app còn có menu Product đọc thẳng các file spec; đang ở màn hình nào cũng lần được về story sinh ra nó.
+
+## Kiểm những gì AI làm ra
+
+Thứ AI làm ra phải qua sáu lớp kiểm mới được nhận, mỗi lớp bắt một loại lỗi.
+
+- Kiểm spec. Một validator đọc thư mục `spec/`, báo lỗi khi story thiếu tiêu chí nghiệm thu, thiếu trạng thái, hoặc trỏ tới màn hình không có trong sitemap.
+- Viết test trước. Quy định như "chốt được cơ hội thì tạo kỳ hạn đã ký, chờ hệ thống của đại lý xác nhận" được viết thành test trước khi có code. Lúc đóng dự án có 168 test pass.
+- Review thiết kế. Impeccable chụp màn hình desktop và mobile, so với bản định hướng, kết luận "sửa" hoặc "ship" kèm danh sách việc.
+- Quét accessibility theo WCAG 2.2 AA trên mọi route, ở hai cỡ màn hình. Lần quét cuối không còn lỗi.
+- Review code, tìm những lỗi giao diện không lộ ra: dữ liệu tải hai lần, cache không làm mới, file CSV xuất ra có thể bị chèn công thức.
+- Lớp cuối là tôi.
+
+Các lớp tự động bắt được thanh giai đoạn tô nhầm màu xanh hành động, cột bị cắt khi ghim sidebar, logo sai trên header. Cái chúng không bắt được là những câu spec chưa trả lời, kiểu ai được gộp hai account làm một. Để mặc, AI sẽ tự chọn một đáp án nghe rất xuôi tai. Việc của tôi là nhận ra chỗ đó là một quyết định, mang về hỏi CEO, rồi ghi lại kèm lý do.
+
+Story viết rõ thì AI dựng đúng ngay lần đầu. Story viết mơ hồ thì trả giá ở vòng review, đắt hơn nhiều so với ngồi viết lại cho rõ.
+
+## Kiến trúc thông tin
+
+Research đợt đầu ghi nhận: đại lý ở Mỹ đã quản lý hợp đồng, kỳ hạn và hoa hồng trong phần mềm quản lý đại lý, và không ai muốn giữ thêm bản thứ hai để ngồi dò cho khớp. Fortify vì vậy không làm lại phần ấy. Hợp đồng hiển thị dạng chỉ đọc, kèm dấu lần đồng bộ gần nhất. Fortify lo phần việc quanh hợp đồng: lead, cơ hội bán và báo giá, tái tục như một đầu việc có hạn, yêu cầu dịch vụ, giấy chứng nhận bảo hiểm, bồi thường.
+
+Sitemap chia theo cách nhân viên đại lý sắp ngày làm việc, không theo bảng trong cơ sở dữ liệu.
+
+```
+Today · Inbox
+Khách hàng   Accounts · Contacts · Leads
+Bán hàng     Pipeline · X-dates
+Hợp đồng     Policies · Renewals · Service · Certificates · Claims
+Công việc    Tasks · Calendar
+Phân tích    Reports
+Product · Settings
+Thanh trên:  Office · Tìm kiếm (⌘K) · Thông báo · Tài khoản
+```
+
+Bốn vai dùng chung sitemap, mỗi vai thấy một phần. Producer bán hàng, ngày nào cũng mở Pipeline. Account Manager chăm khách trong kỳ, làm ở Service và Renewals. Principal là chủ đại lý, xem Reports và số liệu cả văn phòng. Admin lo cấu hình. Màn Today của mỗi vai một khác, dựng chung từ một bộ thành phần.
+
+Khách mua bảo hiểm là người Việt, nhưng giao diện mặc định tiếng Anh. Người dùng Fortify là nhân viên đại lý, làm việc ở Mỹ, giao dịch với hãng bảo hiểm Mỹ, theo luật từng bang. Thuật ngữ, giấy tờ, tên các loại hợp đồng đều bằng tiếng Anh. Dịch giao diện ra tiếng Việt thì lúc làm việc với hãng, họ lại phải dịch ngược.
+
+## Hai quyết định về giao diện
+
+Đại lý làm việc theo ngày hết hạn của hợp đồng. Mỗi dòng trong danh sách Accounts vì thế có một dải mười hai tháng, đánh dấu kỳ hạn nào hết vào tháng nào. Producer lướt một trang là thấy ba tháng tái tục sắp tới, khỏi mở từng khách. Dải này là chi tiết nhận diện ghi trong bản định hướng, vòng review nào cũng kiểm nó trước.
+
+Màu xanh chỉ dùng cho hành động. Giao diện mượn cách trình bày của dashboard dành cho lập trình viên: nền tĩnh, bảng dày, một màu nhấn. Chỗ nào xanh là chỗ bấm được. Trạng thái, rủi ro, giai đoạn thể hiện bằng cách khác, nên màn hình dày dữ liệu đến mấy vẫn thấy ngay bước tiếp theo. Trong cả dự án, AI phạm quy định này nhiều hơn mọi quy định khác.
+
+## Demo
+
+Bản demo tại [crm.ontheshore.biz](https://crm.ontheshore.biz) dùng đúng giao diện của sản phẩm, chạy trên dữ liệu mẫu. File thiết kế ở [Figma](https://www.figma.com/design/ih4jWNE0Hdl5CyKJhlr6c8/Fortify---CRM). Trong demo, mục View as cho đổi vai để xem mỗi vai thấy gì; menu Product mở ra story đứng sau từng màn hình.
 
 ## Màn hình
 
