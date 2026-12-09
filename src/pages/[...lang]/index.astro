@@ -21,7 +21,7 @@ const projects = byLang(await getCollection("projects", (p) => !p.data.draft), l
 // Danh sách Products ở trang chủ: chọn tay, đúng thứ tự này.
 const products = ["Marram", "Circle Charts", "Kusabimaru"].map((n) => all.find((it) => it.name === n)!);
 
-// Featured: 4 slide cùng khung: tag, kicker "loại · chi tiết", mô tả 120–150 ký tự, một số liệu.
+// Featured: các slide cùng khung: tag, kicker "loại · chi tiết", mô tả 120–150 ký tự, một số liệu.
 type Slide = {
   tag: string;
   kicker: string;
@@ -38,9 +38,25 @@ const project = (slug: string) => projects.find((p) => p.slug === slug)!;
 const marram = project("marram");
 const fortify = project("fortify");
 const designops = project("designops");
+const reCrm = project("real-estate-crm-mobile-app");
 // Danh sách Projects ở trang chủ: chọn tay, vẫn xếp theo năm.
-const homeProjects = projects.filter((p) => ["accountkit", "designops", "fortify"].includes(p.slug));
+const homeProjects = projects.filter((p) =>
+  ["real-estate-crm-mobile-app", "designops", "fortify"].includes(p.slug)
+);
 const slides: Slide[] = [
+  {
+    tag: t("App mobile", "Mobile app"),
+    kicker: `Project · ${reCrm.data.year}`,
+    title: "Real-estate CRM",
+    desc: t(
+      "App CRM trên điện thoại cho sales bất động sản sơ cấp: nhận lead trong 15 phút, xem bảng hàng, tính trả góp, luật mở bán nằm sẵn trong thao tác.",
+      "A phone CRM for brokers selling new-build property: claim a lead within 15 minutes, browse inventory, run loan maths, with sales law built in."
+    ),
+    stat: { value: "2", unit: t("tuần, Flutter theo iOS 27", "weeks, Flutter to iOS 27") },
+    href: url(lang, `/projects/${reCrm.slug}/`),
+    cta: t("Xem project", "View the project"),
+    cover: reCrm.data.cover,
+  },
   {
     tag: "React + Figma",
     kicker: `Project · ${marram.data.year}`,
