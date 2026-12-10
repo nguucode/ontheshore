@@ -12,6 +12,7 @@ facts:
   Platform: "Flutter, iOS 27: iPhone, iPad, iPhone Duo"
   Data: "Sample data, no backend"
   Demo: "https://re.ontheshore.biz"
+  Figma: "https://www.figma.com/design/0sQH0JaUfSFxtl4ZvvyJ0t/Real-estate-Sale-Mobile-App"
 order: 2
 draft: false
 ---

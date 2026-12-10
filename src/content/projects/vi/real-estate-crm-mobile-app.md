@@ -12,6 +12,7 @@ facts:
   Nền tảng: "Flutter, iOS 27: iPhone, iPad, iPhone Duo"
   Dữ liệu: "Dữ liệu mẫu, không có backend"
   Demo: "https://re.ontheshore.biz"
+  Figma: "https://www.figma.com/design/0sQH0JaUfSFxtl4ZvvyJ0t/Real-estate-Sale-Mobile-App"
 order: 2
 draft: false
 ---
