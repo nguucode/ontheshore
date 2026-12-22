@@ -11,7 +11,7 @@ facts:
   Team: "1 lead, 1 designer, 2 fullstack"
   Quy trình: "Wayfinder, AI dựng theo spec"
   Công cụ: "Claude Code, Impeccable, React"
-  Demo: "https://crm.ontheshore.biz"
+  Prototype: "https://crm.ontheshore.biz"
   Figma: "https://www.figma.com/design/ih4jWNE0Hdl5CyKJhlr6c8/Fortify---CRM"
 order: 3
 draft: false
@@ -105,9 +105,9 @@ Khách mua bảo hiểm là người Việt, nhưng giao diện mặc định ti
 
 Màu xanh chỉ dùng cho hành động. Giao diện mượn cách trình bày của dashboard dành cho lập trình viên: nền tĩnh, bảng dày, một màu nhấn. Chỗ nào xanh là chỗ bấm được. Trạng thái, rủi ro, giai đoạn thể hiện bằng cách khác, nên màn hình dày dữ liệu đến mấy vẫn thấy ngay bước tiếp theo. Trong cả dự án, AI phạm quy định này nhiều hơn mọi quy định khác.
 
-## Demo
+## Prototype
 
-Bản demo tại [crm.ontheshore.biz](https://crm.ontheshore.biz) dùng đúng giao diện của sản phẩm, chạy trên dữ liệu mẫu. File thiết kế ở [Figma](https://www.figma.com/design/ih4jWNE0Hdl5CyKJhlr6c8/Fortify---CRM). Trong demo, mục View as cho đổi vai để xem mỗi vai thấy gì; menu Product mở ra story đứng sau từng màn hình.
+Bản prototype tại [crm.ontheshore.biz](https://crm.ontheshore.biz) dùng đúng giao diện của sản phẩm, chạy trên dữ liệu mẫu. File thiết kế ở [Figma](https://www.figma.com/design/ih4jWNE0Hdl5CyKJhlr6c8/Fortify---CRM). Trong prototype, mục View as cho đổi vai để xem mỗi vai thấy gì; menu Product mở ra story đứng sau từng màn hình.
 
 ## Màn hình
 

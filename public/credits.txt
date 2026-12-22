@@ -1,0 +1,9 @@
+Credits for ontheshore.biz
+
+Real-estate CRM Mobile App (projects/real-estate-crm-mobile-app): device frame in the screen mockups
+  3D model: "IPhone 17 Pro Max" by Taufiq K
+  https://sketchfab.com/3d-models/iphone-17-pro-max-e7c5674931ae4b0ea1b4eaaabb159fdb
+  Licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+  Modified: logos and accessories removed, blank display, recolored to a deep blue finish,
+  rendered front-on with app screenshots placed on the display.
+  Photos and portraits shown inside the app screens are credited at https://re.ontheshore.biz/credits.txt

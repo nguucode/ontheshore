@@ -11,7 +11,7 @@ facts:
   Team: "1 lead, 1 designer, 2 full-stack"
   Process: "Wayfinder, AI building from spec"
   Tools: "Claude Code, Impeccable, React"
-  Demo: "https://crm.ontheshore.biz"
+  Prototype: "https://crm.ontheshore.biz"
   Figma: "https://www.figma.com/design/ih4jWNE0Hdl5CyKJhlr6c8/Fortify---CRM"
 order: 3
 draft: false
@@ -105,9 +105,9 @@ An agency runs on policy expiry dates. So every row in the Accounts list carries
 
 Blue is only for actions. The interface borrows the grammar of a developer dashboard: quiet surfaces, dense tables, one accent colour. Anything blue can be clicked. Status, risk and stage are shown in other ways, so even a screen full of data points to the next step. Across the project, AI broke this rule more often than any other.
 
-## Demo
+## Prototype
 
-The demo at [crm.ontheshore.biz](https://crm.ontheshore.biz) uses the product's real interface on sample data. The design file is on [Figma](https://www.figma.com/design/ih4jWNE0Hdl5CyKJhlr6c8/Fortify---CRM). In the demo, View as switches roles so you can see what each one sees, and the Product menu opens the story behind every screen.
+The prototype at [crm.ontheshore.biz](https://crm.ontheshore.biz) uses the product's real interface on sample data. The design file is on [Figma](https://www.figma.com/design/ih4jWNE0Hdl5CyKJhlr6c8/Fortify---CRM). In the prototype, View as switches roles so you can see what each one sees, and the Product menu opens the story behind every screen.
 
 ## Screens
 

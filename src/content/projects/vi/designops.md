@@ -11,7 +11,7 @@ facts:
   Team: "Từ 1 lên 5–8 designer"
   Cấu trúc: "Hybrid: một practice chung, designer ngồi trong squad"
   Framework: "https://www.nngroup.com/articles/design-operations-101/"
-  Demo: "https://designops.ontheshore.biz"
+  Prototype: "https://designops.ontheshore.biz"
 order: 1.5
 draft: false
 ---
@@ -19,7 +19,7 @@ draft: false
 
 Tôi vào công ty với tư cách designer duy nhất, và một năm sau tôi đang lead một team khoảng tám người. Thứ đưa chúng tôi đến đó không phải là tuyển nhanh. Đó là coi chính cái team như một thứ cần thiết kế, với bài [DesignOps 101](https://www.nngroup.com/articles/design-operations-101/) của Nielsen Norman Group làm bản đồ. NN/g mô tả DesignOps là việc điều phối và tối ưu con người, quy trình và tay nghề để giá trị của design vẫn giữ được khi quy mô lớn lên. Với tôi, trên thực tế, nó gói lại thành một câu hỏi lặp đi lặp lại: điều gì đang cản designer thiết kế?
 
-Để bạn thấy nó chạy ra sao trong từng tuần, tôi dựng một [bản demo](https://designops.ontheshore.biz): một team minh hoạ bảy người gồm một Lead, hai Senior và bốn Junior, đặt lên đủ 27 item, mỗi item có người phụ trách, nhịp làm và một sản phẩm mẫu. Người và số liệu trong đó là giả, còn cách làm thì đúng như bài này kể.
+Để bạn thấy nó chạy ra sao trong từng tuần, tôi dựng một [bản prototype](https://designops.ontheshore.biz): một team minh hoạ bảy người gồm một Lead, hai Senior và bốn Junior, đặt lên đủ 27 item, mỗi item có người phụ trách, nhịp làm và một sản phẩm mẫu. Người và số liệu trong đó là giả, còn cách làm thì đúng như bài này kể.
 
 ## Khi một designer là cả phòng design
 
