@@ -2,118 +2,97 @@
 title: "Marram - Design System"
 role: "Lead Product Designer"
 year: "2025"
-summary: "Marram, a React design system I rebuilt in public in six weeks, because the systems I ran at previous companies are under NDA. Open source, MIT, early stage."
+summary: "A design system shared across many projects, built for a design team that had never worked with one. Each project gets its own colors without touching a component."
 cover: "/projects/marram/cover.jpg"
 facts:
   Year: "2025"
   Duration: "6 weeks"
   Role: "Lead Product Designer"
-  Team: "Me, with AI agents writing most of the code"
-  Platform: "React, Figma"
-  License: "MIT"
   GitHub: "https://github.com/nguucode/marram"
   Storybook: "https://marram.ontheshore.biz/storybook/"
+  Figma: "https://www.figma.com/community/file/1703248516247985173/marram-design-system"
 order: 1
 draft: false
 ---
 
-At previous companies I built and ran the design system, led the design team that used it and advised clients who asked for changes. Those systems are under NDA, so I rebuilt one in public. The key decision was to make code the only source of tokens and let Figma follow, so design and code cannot drift apart again.
+My previous company took on many projects, but the design team had no design system. On every project they drew everything again from scratch, from a single button to a full data table. They did not yet know what a design system is or what goes into one, let alone how to apply one system to many projects. I built Marram to solve those two problems.
 
-## Before the system, everyone designed in their own direction
+## Every project started from scratch
 
-On every team I joined, the design system did not exist yet, and the cost showed up in the work, not in a report.
+Every project began with an empty file. A screen needed a button, so someone drew a button. It needed a date picker, so someone drew a date picker, and each designer drew for their own screens. The same button ended up looking different in every file, and developers coded from whichever file they happened to open. Each time a client asked for a change, nobody on the team could be sure they had fixed every screen it touched.
 
-- **Many versions of one component.** Each designer drew their own select box, date field and table. Engineers built whichever file they opened first.
-- **Uneven output.** The same client got screens of different quality depending on who designed them.
-- **Design and code drifted.** Nobody could say whether Figma or the shipped product was right.
-- **Changes with no blast radius.** When a client asked for a change, nobody knew which screens it would touch.
-- **Accessibility checked by hand,** when it was checked at all.
+Nobody on the team had worked with a design system before either. Which parts a design system has, which must come first, which are built on which: all of it was unclear to them. Even if they had wanted to start, they would not have known where.
 
-## What the public rebuild shows
+## No two projects look alike
 
-At the companies I have no numbers I can publish. What changed was visible: the team designed in one direction, and output stayed even from one designer to the next. For Marram everything is measured.
+Each project also has its own identity. Brand colors differ, as you would expect, and beyond that one client likes sharp square corners while another prefers soft rounded ones. A set of components drawn for one project could not be carried over to the next. And if every project needs its own set drawn, having a design system is pointless.
 
-<dl class="stats">
-  <div><dt>Components and patterns</dt><dd class="v">62</dd><dd class="src">Entry points in package.json on main, 28 Oct 2026</dd></div>
-  <div><dt>Story tests passing</dt><dd class="v">1,956</dd><dd class="src">Chromium, Firefox and WebKit, CI run of 20 Oct 2026</dd></div>
-  <div><dt>Figma component pages</dt><dd class="v">45</dd><dd class="src">Each with every variant and state, imported from code on 19 Oct 2026</dd></div>
-  <div><dt>Primitive tokens</dt><dd class="v">288</dd><dd class="src">Generated from tokens JSON, aliased by 130 colour variables in Light and Dark</dd></div>
-</dl>
+<figure class="shot">
+  <img src="/projects/marram/rieng.svg" alt="Three projects compared on four things. Brand color: blue, green, violet. Gray tone: neutral, warm, cool. Corner radius: slightly rounded, fully rounded, square. Appearance: light, light, dark." loading="lazy" />
+  <figcaption>Four things each project has of its own: brand color, gray tone, corner radius, and a light or dark appearance.</figcaption>
+</figure>
 
-- **Accessibility is tested, not certified.** Every component has automated axe checks set to fail the build, plus play tests for keyboard behaviour. That is not a WCAG audit.
-- **No outside adoption yet.** Marram has no known consumers, so I make no claim about usage or speed.
+## To solve this, I needed...
 
-## I set the direction and the rules; AI wrote most of the code
+I set two requirements for Marram. Someone who knows nothing about design systems should open it and still understand what it contains and find what they need right away. The whole company should share one set of components, and a project that needs its own colors or shapes should be able to customize them without touching the components.
 
-My front-end skills are basic. AI agents wrote most of the code, under a spec, a definition of done and a workflow I set, and I reviewed and decided every change.
+Designers work in Figma and developers work in code. So however Figma is organized, the code has to be organized the same way.
 
-- **Product owner.** Scope, release order and what 1.0 means. See Decision 1.
-- **Business analyst and design lead.** The spec every component follows and the checklist every contribution passes. At work, this is what my design team and clients worked through. See Decision 2.
-- **Designer.** Every visual decision, from tokens to the Figma library. See Decision 3.
-- **Maintainer.** Releases, CI and fixing what breaks. See Decision 4.
+<figure class="shot">
+  <img src="/projects/marram/cau-truc.svg" alt="The structure of Marram in three stacked layers. At the bottom, Foundations: Color, Typography, Spacing, Sizing, Radius, Elevation, Motion, Focus, Layering, Breakpoints, Cursors, Icons. In the middle, Tokens: names by purpose that point to values in Foundations. On top, Components in groups: Atomic Elements, Buttons, Controls, Inputs, Data Display, Navigation, Notifications, Overlays, Loaders, States, Charts. On the right, Theme: accent color, gray tone, light or dark, radius, changing the tokens for each project." loading="lazy" />
+  <figcaption>The structure of Marram: Foundations at the bottom, tokens in the middle, Components on top; a Theme changes the tokens for each project.</figcaption>
+</figure>
 
-## How one component travels from spec to release
+## Foundations and Components
 
-Combobox, a text field that filters a list as you type, appears in every decision below. Every component follows the same path:
+I split Marram into two layers. Foundations is the base layer: color, typography, spacing, radius and elevation. Components is the layer above: buttons, inputs, tables, notifications and many more, which I grouped by what they do. Every component is built from what already exists in Foundations.
 
-- **Spec.** Anatomy and prop list from [uiguideline.com](https://uiguideline.com), the source spec for the whole kit.
-- **Docs.** An MDX page in Storybook, written before the code.
-- **Code.** Plain elements styled with CSS Modules, reading only tokens. Complex behaviour comes from Base UI.
-- **Tests.** Stories with play tests and accessibility checks, run in three browser engines.
-- **Release.** A changeset, a status tag (`experimental` until stable), then a matching component set in Figma.
+The same split holds in all three places the team works every day: the docs on Storybook, the code folders and the Figma file.
 
-Tokens sit in three tiers: primitives hold values (a blue at step 600), semantic tokens name a purpose (`--primary`), and components read only semantic tokens.
+Marram follows the design token principle. Take color as the example. The base palette holds only color scales running from light to dark, and says nothing about which color is for what. Tokens do that part. Each token is named for its purpose, such as the background of the primary button or the border of a focused input, and points to one color in the base palette. Components use tokens only and never take a color straight from the base palette.
 
-## Decision 1: ship 31 components first, not 45
+<figure class="shot">
+  <img src="/projects/marram/token.svg" alt="Three columns joined by arrows. Components, a button and an input, use tokens. Tokens are named for their purpose, primary button background and focused input border, and point to one color in the base palette. A red dashed line reads: components never take a color straight from the base palette." loading="lazy" />
+  <figcaption>Components use tokens, and each token points to one color in the base palette.</figcaption>
+</figure>
 
-- **At work.** Systems that tried to cover everything from day one never shipped a version anyone could rely on.
-- **Options.** Build all 45 components in uiguideline's list, or cut by how often business apps need them.
-- **Chosen.** 31 core components in six batches, each a 0.x release. Production-ready means the definition of done, semver, four browsers and full keyboard use. Brand stayed out of scope. Combobox made the first cut because it is the hardest input in a business form.
-- **Cost.** Table, the component ERP screens need most, came in a later batch.
+To make sure the rule is followed, I let the tools enforce it. In Figma the base palette is hidden from the color picker, so designers only see tokens. In code, components are only allowed to call tokens.
 
-## Decision 2: a borrowed spec, and every deviation written down
+For newcomers, the docs lay out a reading order: start at the Overview page of Foundations, read through Foundations, then move on to Components. Every component page has the same three parts:
 
-- **At work.** Designers and clients argued about the same component again and again because there was no shared definition.
-- **Options.** Write a spec for each component myself, or adopt an external one.
-- **Chosen.** uiguideline's anatomy and prop list as the source spec. Any deviation needs a written reason. One API convention for all components, and a seven-point definition of done: spec, docs, stories, play tests, accessibility and dark mode, registry export, 44px touch targets.
-- **Cost.** Some prop names feel unusual to React developers.
+- Overview: what the component is and what it is for.
+- Specs: a numbered drawing of each part, with sizes and colors.
+- Guidelines: when to use it and when not to.
 
-The checklist is also the contribution model. A fix for one component becomes a rule for the group. Combobox highlights the matched text with bold and an underline, not colour, because colour lost contrast on the selected row. Its four alignment and focus rules then moved into the shared input styles, so every other input follows them.
+Figma follows the same three parts. Once you have read one component, every other one reads quickly.
 
-## Decision 3: code owns the tokens, Figma follows
+<figure class="shot">
+  <img src="/projects/marram/trang-component.jpg" alt="The Button page in the Marram Figma file. On the left, every variant of the button. In the middle, the Specs section with a numbered drawing of the parts and tables of sizes and colors. On the right, the Guidelines section with when to use it and when not to, do and don't examples, and accessibility notes." loading="lazy" />
+  <figcaption>The Button page in Figma: the button's variants, with Specs and Guidelines beside them.</figcaption>
+</figure>
 
-- **At work.** Figma and code disagreed, and every disagreement cost a meeting.
-- **Constraints.** One source of truth, a Figma Professional plan (at most 10 modes per collection), and no Code Connect on that plan.
-- **Options.** Figma as the source, with a token plugin exporting to code, or code as the source, synced into Figma variables.
-- **Chosen.** Tokens live in JSON in the repo and generate CSS custom properties. Figma variables are synced from them. Figma leads on how things look, never on values. For behaviour I chose Base UI over Radix, because Radix has no Combobox.
-- **Cost.** Figma only approximates code: hover and pressed are overlays rather than colour mixes, the 17 accent hues cannot be modes, and radius does not follow scaling yet.
+## One design system, every project
 
-## Decision 4: a failing pull request can no longer merge
+Because components use tokens only, giving a project its own colors just means pointing that project's tokens to different colors. The components stay exactly as they are.
 
-- **At work.** Systems decayed quietly whenever nobody was watching them.
-- **What happened here.** The test workflow only ran after a push to main, so eight pull requests merged with failing story tests, and nine deploys failed in a row.
-- **Options.** Stricter manual review, or a machine gate.
-- **Chosen.** CI runs token, registry, type, story test and build checks on every pull request, and a branch ruleset blocks merging and direct pushes until they pass.
-- **Cost.** Slower pull requests, and flaky WebKit tests had to be fixed at the root instead of retried.
+All customization goes through Theme. Each project sets its accent color, gray tone, light or dark appearance and corner radius in a Theme. Once that is set, every component in the project changes to match. If one area of an app needs different colors from the rest, it gets a Theme of its own.
 
-When AI writes most of the code, the gate holds quality, not the reviewer's memory.
+<figure class="shot">
+  <img src="/projects/marram/ba-theme.jpg?v=2" alt="The same group of components, tabs, radio buttons, a select, a switch, an input and a Save button, shown under three Themes. The first is blue with medium rounded corners. The second is green with fully rounded corners. The third is violet on a dark appearance with square corners." loading="lazy" />
+  <figcaption>The same group of components under three Themes, differing in accent color, gray tone, corner radius and light or dark appearance.</figcaption>
+</figure>
 
-## How the system runs
+Each project picks its own accent color, so I cannot check every color in advance to see whether text on it stays readable. I gave that job to the machine. All of Marram's colors live in one set of source files. From those files a program generates the palette for code and the color variables for Figma, so the two always match. The program also measures the contrast of each accent color against white text and black text, then picks a background and text pair with enough contrast to read easily. If a color has no pair that passes, the program reports an error and stops.
 
-- **Storybook** documents every component with usage, a props table and live stories.
-- **A registry** lets a project copy a component's source, with its dependencies, instead of installing the whole package.
-- **The Figma library** has variables for colour in Light and Dark, five radius presets, and scaling and density modes, all bound to the same names as the CSS.
-- **Theme presets** change accent, radius and scaling from one wrapper, without touching component code.
+<figure class="shot">
+  <img src="/projects/marram/nguon-mau.svg" alt="Process diagram. A set of source files holds every color in Marram. A program reads them, builds the palette, measures contrast and picks readable text colors, then produces the palette for code and the color variables for Figma, so the two always match. If a color lacks contrast, the program reports an error and stops." loading="lazy" />
+  <figcaption>One set of source files produces the palette for code and the color variables for Figma.</figcaption>
+</figure>
 
-## What I left out
+## The whole team works on one design system (and its smaller variants)
 
-The systems I built at previous companies: their names, clients, screens and the industries narrow enough to identify them. Every image and number on this page comes from Marram.
+The whole design team moved to Marram. Buttons, date pickers, data tables: there is now exactly one version of each. Designers take what they need and nobody redraws anything, so one person's screens sit next to another's as if the same person had made them all. Developers no longer wonder which file is the right one, because Figma and code use the same names.
 
-## What I would do differently
+When a client asks for a change, the team makes it in one place and every screen that uses the component updates with it.
 
-- **Decision 4.** The gate should have existed from the first commit, here and at every company before.
-- **Decision 3.** I underestimated what Figma cannot express. I would list those gaps before choosing the sync direction, not after.
-- **Decision 1.** I would bring Table in earlier. It is the component that proves a system is ready for ERP work.
-- **Working with AI.** The clearer the rules, the more often AI gets it right first time. My job moved from drawing components to writing the rules they follow.
-
-<!-- TODO: add figures for the domain section (component lifecycle, three token tiers) and each decision, then a "## Design" gallery of 7 images (dark mode, Compact density, 5 radius presets, AppShell 3 surfaces, NavSidebar, Avatar and Tag 17 hues, docs home). Images go in public/projects/marram/. -->
+New projects no longer begin with an empty file. The team takes the existing components and sets a Theme for the project, and the colors and shapes are done. Someone new to the team only has to read the docs from Foundations to Components to know what the design system contains.

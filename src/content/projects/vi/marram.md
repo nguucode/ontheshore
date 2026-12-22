@@ -2,118 +2,97 @@
 title: "Marram - Design System"
 role: "Lead Product Designer"
 year: "2025"
-summary: "Marram, design system cho React mà tôi dựng lại công khai trong sáu tuần, vì các hệ tôi vận hành ở những công ty trước thuộc NDA. Open source, MIT, đang ở giai đoạn đầu."
+summary: "Design system dùng chung cho nhiều dự án, dựng cho một team design trước đó chưa từng làm việc với design system. Mỗi dự án có màu sắc riêng mà không phải sửa component."
 cover: "/projects/marram/cover.jpg"
 facts:
   Năm: "2025"
   Thời gian: "6 tuần"
   Vai trò: "Lead Product Designer"
-  Team: "Tôi, cùng agent AI viết phần lớn code"
-  Nền tảng: "React, Figma"
-  License: "MIT"
   GitHub: "https://github.com/nguucode/marram"
   Storybook: "https://marram.ontheshore.biz/storybook/"
+  Figma: "https://www.figma.com/community/file/1703248516247985173/marram-design-system"
 order: 1
 draft: false
 ---
 
-Ở các công ty trước, tôi là người dựng và vận hành design system, lead team design dùng nó và tư vấn cho khách khi họ muốn thay đổi. Các hệ đó thuộc NDA, nên tôi dựng lại một hệ công khai. Quyết định then chốt là để code làm nguồn token duy nhất và Figma đi theo, để design và code không lệch nhau thêm lần nào nữa.
+Công ty cũ của tôi nhận làm nhiều dự án, nhưng team design chưa hề có design system. Dự án nào các bạn cũng ngồi vẽ lại từ đầu, từ cái nút bấm cho đến cả bảng dữ liệu. Design system là gì, gồm những gì, các bạn còn chưa nắm được, nói gì đến chuyện đem một bộ áp dụng cho nhiều dự án. Tôi xây dựng Marram để giải quyết hai vấn đề đó.
 
-## Trước khi có hệ thống, mỗi người thiết kế theo một hướng
+## Dự án nào cũng vẽ lại từ đầu
 
-Ở mọi team tôi vào, design system chưa tồn tại, và cái giá hiện ra ngay trong sản phẩm chứ không nằm trong báo cáo nào.
+Dự án nào cũng khởi đầu bằng một file trống. Cần nút thì vẽ nút, cần ô chọn ngày thì vẽ ô chọn ngày, ai phụ trách màn hình nào thì tự vẽ cho màn hình nấy. Thành ra cùng một cái nút mà mỗi file một kiểu, developer mở trúng file nào thì code theo file đó. Mỗi lần khách hàng muốn chỉnh sửa, cả team không ai dám chắc mình đã sửa hết các màn hình liên quan hay chưa.
 
-- **Một component, nhiều phiên bản.** Mỗi designer tự vẽ select, ô ngày, bảng của riêng mình. Engineer dựng theo file nào mở ra trước.
-- **Output không đều.** Cùng một khách nhưng màn hình tốt xấu tùy người thiết kế.
-- **Design và code lệch nhau.** Không ai trả lời được Figma đúng hay sản phẩm đang chạy đúng.
-- **Sửa mà không biết lan đến đâu.** Khách yêu cầu đổi một chỗ, không ai biết màn hình nào bị ảnh hưởng.
-- **Accessibility kiểm bằng tay,** nếu có kiểm.
+Trong team cũng chưa ai từng làm việc với design system. Một design system gồm những phần nào, phần nào phải có trước, phần nào xây trên phần nào, các bạn đều mơ hồ. Có muốn bắt tay vào làm cũng chẳng biết bắt đầu từ đâu.
 
-## Bản dựng lại công khai cho thấy gì
+## Không phải dự án nào cũng đều giống nhau
 
-Ở các công ty, tôi không có số nào được phép công bố. Thay đổi thì nhìn thấy được: cả team thiết kế theo một hướng, output đều nhau giữa các designer. Với Marram thì mọi thứ đều đo được.
+Mỗi dự án lại có một nhận diện riêng. Màu thương hiệu khác nhau đã đành, khách hàng này chuộng góc vuông vức, khách hàng kia lại thích bo tròn mềm mại. Bộ component vẽ cho dự án này mang sang dự án khác là không dùng được nữa. Còn nếu dự án nào cũng phải vẽ riêng một bộ thì có design system cũng bằng thừa.
 
-<dl class="stats">
-  <div><dt>Component và pattern</dt><dd class="v">62</dd><dd class="src">Entry point trong package.json trên main, 28/10/2026</dd></div>
-  <div><dt>Story test xanh</dt><dd class="v">1.956</dd><dd class="src">Chromium, Firefox và WebKit, lượt CI ngày 20/10/2026</dd></div>
-  <div><dt>Trang component trong Figma</dt><dd class="v">45</dd><dd class="src">Đủ mọi variant và state, import từ code ngày 19/10/2026</dd></div>
-  <div><dt>Token primitive</dt><dd class="v">288</dd><dd class="src">Sinh từ tokens JSON, 130 biến màu Light và Dark trỏ về</dd></div>
-</dl>
+<figure class="shot">
+  <img src="/projects/marram/rieng.vi.svg" alt="Sơ đồ so sánh ba dự án theo bốn thứ. Màu thương hiệu: xanh dương, xanh lục, tím. Tông xám: xám trung tính, xám ấm, xám lạnh. Bo góc: bo nhẹ, bo tròn, vuông vức. Giao diện: sáng, sáng, tối." loading="lazy" />
+  <figcaption>Bốn thứ mỗi dự án có riêng: màu thương hiệu, tông xám, bo góc và giao diện sáng hay tối.</figcaption>
+</figure>
 
-- **Accessibility được test, không được chứng nhận.** Mọi component có kiểm tra axe tự động, lỗi là build hỏng, cùng play test cho thao tác bàn phím. Đó không phải một lần audit WCAG.
-- **Chưa có ai dùng bên ngoài.** Marram chưa có consumer nào được biết, nên tôi không nhận gì về mức sử dụng hay tốc độ.
+## Để giải quyết vấn đề này, tôi cần...
 
-## Tôi đặt hướng đi và luật chơi, AI viết phần lớn code
+Tôi đặt ra hai yêu cầu cho Marram. Một người chưa biết gì về design system, mở ra vẫn phải hiểu được nó gồm những gì và tìm được ngay thứ mình cần. Cả công ty chỉ dùng chung một bộ component, dự án nào cần màu sắc hay kiểu dáng riêng thì tuỳ chỉnh được mà không phải đụng vào component.
 
-Kỹ năng front-end của tôi ở mức cơ bản. Agent AI viết phần lớn code, theo spec, definition of done và quy trình tôi đặt; tôi review và quyết mọi thay đổi.
+Designer làm việc trên Figma, developer làm việc trên code. Vì vậy Figma tổ chức ra sao thì code cũng phải tổ chức y như vậy.
 
-- **Product owner.** Phạm vi, thứ tự phát hành và thế nào là 1.0. Xem Quyết định 1.
-- **Business analyst và design lead.** Spec mà mọi component theo và checklist mà mọi đóng góp phải qua. Ở công ty, đây là quy trình team design và khách của tôi cùng đi qua. Xem Quyết định 2.
-- **Designer.** Mọi quyết định về hình ảnh, từ token đến thư viện Figma. Xem Quyết định 3.
-- **Maintainer.** Phát hành, CI và sửa thứ bị hỏng. Xem Quyết định 4.
+<figure class="shot">
+  <img src="/projects/marram/cau-truc.vi.svg" alt="Sơ đồ cấu trúc của Marram, ba lớp xếp chồng. Dưới cùng là Foundations: Color, Typography, Spacing, Sizing, Radius, Elevation, Motion, Focus, Layering, Breakpoints, Cursors, Icons. Ở giữa là Token: tên gọi theo công dụng, trỏ về giá trị trong Foundations. Trên cùng là Components, chia nhóm: Atomic Elements, Buttons, Controls, Inputs, Data Display, Navigation, Notifications, Overlays, Loaders, States, Charts. Bên phải là Theme, gồm màu chủ đạo, tông xám, sáng tối, bo góc, đổi token theo từng dự án." loading="lazy" />
+  <figcaption>Cấu trúc của Marram: Foundations ở dưới, token ở giữa, Components ở trên; Theme đổi token theo từng dự án.</figcaption>
+</figure>
 
-## Một component đi từ spec đến lúc phát hành
+## Foundations và Components
 
-Combobox, ô nhập lọc danh sách khi gõ, có mặt trong cả bốn quyết định dưới đây. Mọi component đi cùng một đường:
+Tôi chia Marram thành hai tầng. Foundations là tầng nền móng, gồm màu sắc, kiểu chữ, khoảng cách, bo góc và đổ bóng. Components là tầng nằm trên, gồm nút bấm, ô nhập liệu, bảng, thông báo cùng nhiều thành phần khác, tôi gom thành từng nhóm theo công dụng. Component nào cũng xây từ những gì có sẵn trong Foundations.
 
-- **Spec.** Anatomy và danh sách prop từ [uiguideline.com](https://uiguideline.com), spec gốc của cả bộ kit.
-- **Tài liệu.** Một trang MDX trong Storybook, viết trước code.
-- **Code.** Element thuần, style bằng CSS Modules, chỉ đọc token. Hành vi phức tạp lấy từ Base UI.
-- **Test.** Story có play test và kiểm tra accessibility, chạy trên ba engine trình duyệt.
-- **Phát hành.** Một changeset, một status tag (`experimental` cho đến khi ổn định), rồi một component set tương ứng trong Figma.
+Cách chia này thống nhất ở cả ba nơi team làm việc hằng ngày: tài liệu trên Storybook, thư mục code và file Figma.
 
-Token chia ba tầng: primitive giữ giá trị (màu xanh ở bậc 600), semantic đặt tên theo mục đích (`--primary`), và component chỉ đọc token semantic.
+Marram áp dụng nguyên lý design token. Lấy màu sắc làm ví dụ. Bảng màu gốc chỉ gồm các dải màu chạy từ nhạt đến đậm, chưa cho biết màu nào dùng vào việc gì. Phần đó do token đảm nhận. Mỗi token mang tên đúng công dụng của nó, chẳng hạn màu nền của nút chính hay màu viền của ô đang nhập, rồi trỏ về một màu trong bảng màu gốc. Component chỉ dùng token, tuyệt đối không lấy màu trực tiếp từ bảng màu gốc.
 
-## Quyết định 1: phát hành 31 component trước, không phải 45
+<figure class="shot">
+  <img src="/projects/marram/token.vi.svg?v=2" alt="Sơ đồ ba cột nối nhau bằng mũi tên. Component gồm một nút bấm và một ô nhập liệu, dùng token. Token mang tên công dụng: màu nền của nút chính, màu viền của ô đang nhập, và trỏ về một màu trong bảng màu gốc. Đường đứt nét màu đỏ ghi: component không lấy màu trực tiếp từ bảng màu gốc." loading="lazy" />
+  <figcaption>Component dùng token, token trỏ về một màu trong bảng màu gốc.</figcaption>
+</figure>
 
-- **Ở công ty.** Hệ nào muốn phủ hết từ ngày đầu thì không bao giờ ra được một bản đủ tin để dùng.
-- **Phương án.** Làm đủ 45 component theo danh sách của uiguideline, hoặc cắt theo tần suất app nghiệp vụ cần đến.
-- **Chọn.** 31 component lõi chia sáu đợt, mỗi đợt một bản 0.x. Production-ready nghĩa là đạt definition of done, có semver, chạy trên bốn trình duyệt và dùng được hoàn toàn bằng bàn phím. Brand nằm ngoài phạm vi. Combobox vào đợt đầu vì đó là ô nhập khó nhất trong form nghiệp vụ.
-- **Cái giá.** Table, component màn hình ERP cần nhất, phải chờ đến đợt sau.
+Để quy tắc này được tuân thủ, tôi giao luôn cho công cụ kiểm soát. Trong Figma, bảng màu gốc bị ẩn khỏi bảng chọn màu, designer mở ra chỉ thấy token. Trong code, component cũng chỉ được phép gọi token.
 
-## Quyết định 2: mượn spec, và ghi lại mọi chỗ lệch
+Với người mới, tài liệu đã vạch sẵn trình tự đọc: bắt đầu từ trang Overview của Foundations, đọc hết Foundations rồi mới chuyển sang Components. Trang của component nào cũng trình bày theo ba phần:
 
-- **Ở công ty.** Designer và khách tranh luận đi tranh luận lại cùng một component vì không có định nghĩa chung.
-- **Phương án.** Tự viết spec cho từng component, hoặc dùng một spec có sẵn bên ngoài.
-- **Chọn.** Anatomy và danh sách prop của uiguideline làm spec gốc. Lệch chỗ nào phải ghi lý do. Một quy ước API chung cho mọi component, và definition of done bảy mục: spec, tài liệu, story, play test, accessibility và dark mode, export registry, vùng chạm 44px.
-- **Cái giá.** Vài tên prop nghe lạ với developer React.
+- Overview: giới thiệu component và công dụng của nó.
+- Specs: hình vẽ từng bộ phận, có đánh số, kèm kích thước và màu sắc.
+- Guidelines: khi nào nên dùng, khi nào không nên.
 
-Checklist này cũng chính là mô hình đóng góp. Sửa một component thành luật cho cả nhóm. Combobox làm nổi phần chữ khớp bằng chữ đậm và gạch chân, không dùng màu, vì màu mất contrast trên dòng đang chọn. Bốn luật căn lề và focus của nó sau đó chuyển vào style dùng chung của nhóm input, nên mọi input khác theo cùng.
+Figma cũng trình bày đúng theo ba phần này. Đọc quen một component rồi thì đọc component nào cũng nhanh.
 
-## Quyết định 3: code giữ token, Figma đi theo
+<figure class="shot">
+  <img src="/projects/marram/trang-component.jpg" alt="Trang Button trong file Figma của Marram. Bên trái là toàn bộ biến thể của nút. Ở giữa là phần Specs với hình vẽ các bộ phận có đánh số và các bảng kích thước, màu sắc. Bên phải là phần Guidelines với mục khi nào nên dùng, khi nào không, ví dụ nên và không nên, và ghi chú về accessibility." loading="lazy" />
+  <figcaption>Trang Button trong Figma: các biến thể của nút, bên cạnh là Specs và Guidelines.</figcaption>
+</figure>
 
-- **Ở công ty.** Figma và code nói hai kiểu, và mỗi lần lệch là một cuộc họp.
-- **Ràng buộc.** Một nguồn sự thật duy nhất, gói Figma Professional (tối đa 10 mode mỗi collection), và gói đó không có Code Connect.
-- **Phương án.** Figma làm nguồn, dùng plugin token xuất sang code, hoặc code làm nguồn, đồng bộ sang Figma variables.
-- **Chọn.** Token nằm trong JSON ở repo và sinh ra CSS custom properties. Figma variables đồng bộ từ đó. Figma dẫn trước về hình ảnh, không bao giờ về giá trị. Phần hành vi tôi chọn Base UI thay Radix, vì Radix không có Combobox.
-- **Cái giá.** Figma chỉ mô phỏng gần đúng code: hover và pressed là lớp phủ chứ không trộn màu, 17 màu accent không làm được mode, radius chưa theo scaling.
+## Một design system, Mọi dự án
 
-## Quyết định 4: pull request lỗi không còn merge được
+Vì component chỉ dùng token, muốn một dự án có màu sắc riêng, tôi chỉ cần cho token của dự án đó trỏ sang một màu khác. Component vẫn giữ nguyên, không phải sửa gì.
 
-- **Ở công ty.** Hệ thống xuống cấp âm thầm mỗi khi không ai canh.
-- **Chuyện đã xảy ra ở đây.** Workflow test chỉ chạy sau khi push lên main, nên tám pull request được merge khi story test đang đỏ, và chín lần deploy liên tiếp thất bại.
-- **Phương án.** Review tay chặt hơn, hoặc để máy chặn.
-- **Chọn.** CI kiểm token, registry, type, story test và build trên mọi pull request, và ruleset của nhánh chặn cả merge lẫn push thẳng cho đến khi xanh.
-- **Cái giá.** Pull request chậm hơn, và test WebKit chập chờn phải sửa tận gốc thay vì chạy lại.
+Mọi tuỳ chỉnh đều thực hiện qua Theme. Mỗi dự án thiết lập trong Theme màu chủ đạo, tông xám, giao diện sáng hay tối và độ bo góc. Thiết lập xong, toàn bộ component của dự án tự thay đổi theo. Nếu một khu vực trong ứng dụng cần màu sắc khác với phần còn lại, chỉ việc đặt thêm một Theme cho riêng khu vực đó.
 
-Khi AI viết phần lớn code, cổng kiểm mới là thứ giữ chất lượng, không phải trí nhớ của người review.
+<figure class="shot">
+  <img src="/projects/marram/ba-theme.jpg?v=2" alt="Cùng một nhóm component gồm tab, nút chọn, ô chọn, công tắc, ô nhập liệu và nút Save, hiển thị dưới ba Theme. Theme thứ nhất màu xanh dương, góc bo vừa. Theme thứ hai màu xanh lục, góc bo tròn. Theme thứ ba màu tím trên giao diện tối, góc vuông." loading="lazy" />
+  <figcaption>Cùng một nhóm component dưới ba Theme, khác nhau ở màu chủ đạo, tông xám, độ bo góc và giao diện sáng tối.</figcaption>
+</figure>
 
-## Hệ thống vận hành ra sao
+Màu chủ đạo do từng dự án tự chọn, nên tôi không thể kiểm tra trước từng màu xem chữ đặt lên có dễ đọc hay không. Tôi giao việc này cho máy. Toàn bộ màu sắc của Marram được lưu trong một bộ file gốc. Từ bộ file đó, một chương trình tự động tạo ra bảng màu cho code và bộ biến màu cho Figma, nhờ vậy hai bên luôn khớp nhau. Chương trình còn đo độ tương phản của từng màu chủ đạo với chữ trắng và chữ đen, rồi chọn ra cặp màu nền và màu chữ đủ tương phản để dễ đọc. Màu nào không tìm được cặp đạt yêu cầu, chương trình sẽ báo lỗi và dừng lại.
 
-- **Storybook** ghi tài liệu cho mọi component: cách dùng, bảng prop và story chạy trực tiếp.
-- **Registry** cho phép một dự án chép mã nguồn của một component kèm phụ thuộc, thay vì cài cả package.
-- **Thư viện Figma** có biến màu cho Light và Dark, năm preset radius, mode scaling và density, đặt cùng tên với CSS.
-- **Theme preset** đổi accent, radius và scaling từ một wrapper, không đụng vào code component.
+<figure class="shot">
+  <img src="/projects/marram/nguon-mau.vi.svg?v=2" alt="Sơ đồ quy trình. Bộ file gốc chứa toàn bộ màu sắc của Marram. Một chương trình đọc bộ file ấy, tạo bảng màu, đo độ tương phản và chọn màu chữ dễ đọc, rồi tạo ra bảng màu cho code và bộ biến màu cho Figma, hai bên luôn khớp nhau. Màu không đủ tương phản thì chương trình báo lỗi và dừng lại." loading="lazy" />
+  <figcaption>Một bộ file gốc tạo ra bảng màu cho code và bộ biến màu cho Figma.</figcaption>
+</figure>
 
-## Những gì tôi lược bỏ
+## Cả team làm trên một design system (và các biến thể nhỏ hơn)
 
-Các hệ tôi dựng ở công ty trước: tên, khách hàng, màn hình, và những ngành hẹp đến mức đoán ra được. Mọi hình và số trên trang này đều từ Marram.
+Cả team design chuyển sang sử dụng Marram. Nút bấm, ô chọn ngày, bảng dữ liệu, mỗi thứ chỉ còn duy nhất một phiên bản. Designer cần gì thì lấy ra dùng, không ai phải vẽ lại, nên màn hình của người này đặt cạnh màn hình của người kia vẫn liền mạch như cùng một người làm. Developer không còn phải băn khoăn file nào mới là bản đúng, vì Figma và code dùng chung một cách gọi tên.
 
-## Nếu làm lại
+Khi khách hàng muốn chỉnh sửa, team chỉ sửa ở một nơi, tất cả màn hình dùng component đó tự cập nhật theo.
 
-- **Quyết định 4.** Cổng kiểm lẽ ra phải có từ commit đầu tiên, ở đây và ở mọi công ty trước.
-- **Quyết định 3.** Tôi đánh giá thấp những gì Figma không diễn tả được. Lần sau tôi sẽ liệt kê các khoảng hở đó trước khi chọn hướng đồng bộ, không phải sau.
-- **Quyết định 1.** Tôi sẽ đưa Table vào sớm hơn. Đó là component chứng minh một hệ đã sẵn sàng cho việc ERP.
-- **Làm việc với AI.** Luật càng rõ, AI càng làm đúng ngay lần đầu. Việc của tôi chuyển từ vẽ component sang viết luật cho chúng.
-
-<!-- TODO: add figures for the domain section (component lifecycle, three token tiers) and each decision, then a "## Design" gallery of 7 images (dark mode, Compact density, 5 radius presets, AppShell 3 surfaces, NavSidebar, Avatar and Tag 17 hues, docs home). Images go in public/projects/marram/. -->
+Dự án mới không còn khởi đầu bằng một file trống. Team lấy bộ component có sẵn, thiết lập Theme cho dự án là xong phần màu sắc và kiểu dáng. Người mới vào team chỉ cần đọc tài liệu từ Foundations đến Components là nắm được design system gồm những gì.
