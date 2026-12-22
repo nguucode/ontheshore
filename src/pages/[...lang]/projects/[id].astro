@@ -60,7 +60,7 @@ const ogImage = entry.data.cover?.endsWith(".svg") ? undefined : entry.data.cove
             .filter(([, value]) => isUrl(value))
             .map(([label, value]) => (
               <li>
-                <a class="go" href={value} target="_blank" rel="noopener">
+                <a class="go" href={value}>
                   <span class="go-ring" aria-hidden="true">
                     {label === "Figma" ? (
                       <svg class="figma-logo" viewBox="312 340 400 600" width="10" height="15">
