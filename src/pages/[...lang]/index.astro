@@ -271,6 +271,7 @@ for (const sl of slides) {
         products.map((it, i) => (
           <Row
             href={it.href && (it.local ? url(lang, it.href) : it.href)}
+            blank
             title={it.name}
             lead={it.uses ? compact(it.uses) : (it.price ?? (it.free ? t("Miễn phí", "Free") : "—"))}
             meta={it.uses ? t("lượt dùng", "uses") : undefined}

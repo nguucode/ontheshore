@@ -13,10 +13,11 @@ interface Props {
   vt?: string;
   i?: number;
   inline?: boolean;
+  blank?: boolean; // link ra ngoài mở tab mới (dòng sản phẩm)
   media?: string; // ảnh preview hiện ở cột lead khi hover dòng (desktop); "" = chưa có ảnh, hiện placeholder
 }
 
-const { href, title, lead = "", meta, kicker, note, flag, vt, i = 0, inline = true, media } = Astro.props;
+const { href, title, lead = "", meta, kicker, note, flag, vt, i = 0, inline = true, blank, media } = Astro.props;
 const external = href?.startsWith("http");
 // email dài: cho xuống dòng ngay sau @ (không áp cho handle kiểu @name)
 const at = title.indexOf("@", 1);
@@ -40,7 +41,7 @@ const metric = lead && lead !== "—" ? [lead, meta].filter(Boolean).join(" ") :
     {kicker && <small class="ix-kicker">{kicker}</small>}
     {
       href ? (
-        <a class="ix-title" href={href} rel={external ? "noopener" : undefined} style={vt && `view-transition-name:${vt}`}>
+        <a class="ix-title" href={href} target={blank && external ? "_blank" : undefined} rel={external ? "noopener" : undefined} style={vt && `view-transition-name:${vt}`}>
           {at > 0 ? <>{title.slice(0, at + 1)}<wbr />{title.slice(at + 1)}</> : title}
         </a>
       ) : (
