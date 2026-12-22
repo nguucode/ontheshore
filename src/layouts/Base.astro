@@ -211,15 +211,6 @@ const nav = [
           scrollTo({ top: scrollY + r.top + keep.f * r.height - keep.y, behavior: "instant" });
         }
       } catch {}
-
-      // Link nội dung mở tab mới (kể cả link trong markdown).
-      // Trừ: menu, logo, nút ngôn ngữ (hai rail), "View all" (.more),
-      // mailto:/tel: (mở app) và #neo trong trang.
-      for (const a of document.querySelectorAll("a[href]")) {
-        if (a.closest(".rail-l, .rail-r, .more") || /^(mailto:|tel:|#)/.test(a.getAttribute("href"))) continue;
-        a.target = "_blank";
-        a.rel = "noopener";
-      }
     </script>
   </body>
 </html>
