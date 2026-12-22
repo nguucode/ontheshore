@@ -1,58 +1,113 @@
 ---
 title: "Real-estate CRM Mobile App"
 role: "Senior Product Designer"
-year: "2026"
+year: "2025"
 cover: "/projects/real-estate-crm-mobile-app/cover.jpg"
-summary: "A phone CRM for brokers selling new-build property in Vietnam: claim leads, browse inventory, run loan maths, file interest forms. Flutter, iOS 27, web demo."
+summary: "A phone CRM for brokers selling new-build property. Leads once went out as Excel files. Now they reach the phone, one tap claims them, and the company sees who took them."
 facts:
-  Year: "2026"
-  Duration: "2 weeks"
-  Role: "Product, BA, design"
-  Team: "Me, with AI agents writing the code"
-  Platform: "Flutter, iOS 27: iPhone, iPad, iPhone Duo"
-  Data: "Sample data, no backend"
-  Demo: "https://re.ontheshore.biz"
+  Year: "2025"
+  Duration: "1 year"
+  Role: "Senior Product Designer"
+  Platform: "Phone, Tablet"
+  Prototype: "https://re.ontheshore.biz"
   Figma: "https://www.figma.com/design/0sQH0JaUfSFxtl4ZvvyJ0t/Real-estate-Sale-Mobile-App"
 order: 2
 draft: false
 ---
 
-Brokers selling new-build property spend most of the day away from a desk: at the show flat, at launch events, over coffee with buyers. The laptop stays at the office; the phone is what they hold. I wanted to see whether a broker could look after a buyer and advise them properly from the phone alone, from the moment a lead arrives to the day the buyer signs the sale contract.
+On this property project, before the app existed, leads were handed out as Excel files. The manager split the leads by the company's rules, then messaged each broker a file listing the buyers to call. That had two costs: brokers were slow to pick up their leads, and the company could not say for certain which leads had been taken.
 
-I built it alone in two weeks, starting on 28 November 2026. I wrote the spec, decided the business rules and designed the app; AI agents wrote most of the Flutter code against that spec, and I reviewed every change. The app is front end and sample data only, with no backend and no real sign-in.
+## Excel files that never synced
 
-## The business before the screens
+Brokers who sell new-build property are rarely at a desk. They spend the day out: on duty at the show flat, running a launch event, sitting over coffee with a buyer. The one thing that stays with them is the phone. Halfway through a conversation with a buyer, when the phone says an Excel file has arrived, few people open it straight away. Those who do find a spreadsheet hard to read on a small screen. So the leads sit in the message until the broker has a free hand.
 
-Before drawing anything I ran a round of research on how primary sales work in Vietnam: where leads come from, how companies hand them out to brokers, what a bank asks for when lending on an off-plan flat (I used Techcombank's package as the model), and at which step the 2023 Real Estate Business Law allows money to change hands. With that read, I settled eight decisions in one sitting and wrote spec v0.1: scope, information architecture, data model, state machines for leads, units and interest forms, and the loan formula.
+The company was worse off. Once the file went out, everyone held their own copy, and whatever a broker noted in theirs stayed with them. The manager could not see whether a broker had opened the file, which leads they had taken, or who they had called. The only way to find out was to message each person and ask.
 
-A few of those decisions shaped the whole app. A lead handed out by the system has 15 minutes to be claimed before it moves to someone else, so the first screen has to show the clock running. An interest form takes no money; it only records what a buyer wants, either a unit or a place at a launch event. A lead becomes a customer only when the sale contract is signed; a deposit still leaves them a lead, because deposits can be cancelled. KPI keeps two headline numbers, buyers closed and sales value, with everything else further down.
+## Every branch dropped about two thirds of its leads
 
-## Five tabs
+Leads were handed down and then missed, and nobody knew whose hands they had been missed in, so nobody could take them back and give them to someone else.
 
-The app has five tabs: Today, Clients, Projects, Messages and KPI. Today answers "what do I do first": leads waiting to be claimed with their countdown, the day's tasks, a KPI summary and forms waiting for approval. Clients puts leads and buyers in one searchable list, because brokers look people up by name or phone number, rarely by status. Projects goes from the list to a project, to its inventory by tower and floor, then to a single unit. Messages lets a broker drop a unit card, a loan breakdown or an interest form straight into the chat with a buyer.
+Looking at that, I reduced the problem to two jobs. Brokers had to receive leads on the phone itself. And the company had to know for certain which leads someone had taken.
 
-Tools used in several places open as sheets: the loan calculator, a new interest form, a paperwork request and a new lead. Opened from a unit, the loan calculator starts with the unit's price and the project's loan package filled in.
+That meant claiming had to happen inside the app, and on a clock: every batch of leads comes with a deadline, and if the broker has not answered by then, the leads move on to someone else. Leads also tend to arrive while a broker is with a buyer, so the first screen had to tell them four things at a glance:
 
-## Rules inside the app
+- How many new leads there are.
+- How many of them are hot.
+- Which project they belong to.
+- How long is left to claim them.
 
-Most of my time went into putting the rules into the actions themselves, so brokers do not have to remember them. Article 23 of the 2023 Real Estate Business Law allows a deposit only once a project is cleared for sale. So for a project that is not cleared, the app will not create a unit interest form; it only offers registration for the launch event, with a line saying why.
+## Three ways to show waiting leads
 
-The inventory has rules of its own. Only an available unit can take a form. Two leads cannot put a deposit on the same unit: when a broker moves a lead to Deposited, the app takes only an available unit from that lead's shortlist, and if none is left it refuses and says why. If a deposited lead moves to another status before the contract, the unit goes back to available.
+The team put forward three options and weighed each one. There was a single measure: how many taps it takes a broker, mid-conversation with a buyer, to finish claiming their leads.
 
-The loan calculator follows the bank's limits: up to 80% of the price for a home to live in, 75% for an investment, with caps on term and on the capital grace period. A project's loan package can only tighten the bank's limits, never loosen them. The rate after the promotional period is an assumption for the demo, since the bank does not publish it.
+- **One lead at a time.** Every lead gets its own row, its own countdown, and two buttons, Accept and Decline.
+- **The three most urgent.** The Today screen shows only the total waiting and the three leads closest to expiry. The rest are on a See all page.
+- **One tap takes all.** All new leads are folded into one notice with a single countdown and two buttons below it, Decline and Accept all.
 
-## One app, three devices
+<figure class="shot">
+  <img src="/projects/real-estate-crm-mobile-app/ba-cach.en.png" alt="Three screens side by side. One lead at a time: a row per lead with a countdown and two buttons. The three most urgent: the total waiting and three rows with an Accept button. One tap takes all: one notice for eight new leads with Decline and Accept all." loading="lazy" />
+  <figcaption>The same eight new leads shown three ways: per lead, top three, one notice.</figcaption>
+</figure>
 
-The app follows the iOS 27 design guidelines and runs on iPhone, iPad and iPhone Duo, a foldable with an outer and an inner screen. On iPad the list sits beside the detail. On iPhone Duo I followed Apple's iOS 27 kit: no top bar at all, with every page action and the tab bar moved into a vertical column on the right, each button a 48pt circle. That meant going back over every page, because the Save button, the Back button and toasts had all assumed a top and a bottom bar.
+## The first two options shared one flaw
 
-The web build at re.ontheshore.biz wraps the app in a device frame, with switches for iPhone, iPad and iPhone Duo, Light and Dark, and Vietnamese and English. Project and show-flat photos are openly licensed and credited; I did not use developers' marketing images.
+On paper the first option is clear: one row per lead. But a broker can be given more than ten leads in a day. Ten leads means ten rows, ten countdowns running at once and ten taps on Accept, all while a buyer is sitting across the table.
 
-## Working with AI
+<figure class="shot">
+  <img src="/projects/real-estate-crm-mobile-app/cach-1.en.png" alt="One lead at a time. Pros: each lead is clear, and each can be accepted or declined on its own. Cons: ten countdowns running at once, ten leads means ten taps, and a long list pushes everything else down." loading="lazy" />
+  <figcaption>One lead at a time: clear and selective, at the cost of one tap per lead.</figcaption>
+</figure>
 
-The agents write code faster than I can read it, so I rely on checks rather than on my own memory. Every piece of UI gets three rounds against the project's DESIGN.md, review, fix, review again, before it counts as done. After each large batch a separate agent audits the whole repo and I check each finding myself; the first two audits found 22 problems, among them sample data where two leads had a deposit on the same unit. The suite now has 103 tests, including one that taps through all five tabs.
+The second option is much tidier. Brokers still have to go through leads one by one, though, exactly as in the first option, only with fewer rows. Showing just three rows is also misleading: a broker assumes those three are all there is, and the leads on the next page are easily forgotten.
 
-Some things only show on a device. On the iOS simulator the keyboard pushed the floating tab bar up between the text field and the keys, and the chat's back button named the wrong tab when opened from Clients. Neither showed up on the web build.
+<figure class="shot">
+  <img src="/projects/real-estate-crm-mobile-app/cach-2.en.png" alt="The three most urgent. Pros: eight leads fit in one card, and the leads closest to expiry sit on top. Cons: still one tap on Accept per lead, easy to think there are only three, and leads four and up are on another page." loading="lazy" />
+  <figcaption>The three most urgent: a tidy screen, still one by one, the rest out of sight.</figcaption>
+</figure>
 
-## Demo
+Putting the two side by side, we saw that both rest on the same assumption, that the broker chooses the leads. In practice it is the other way round. The system has already split the leads by the company's rules; each broker takes their share and goes back to looking after buyers. There is nothing for them to choose.
 
-The demo runs at [re.ontheshore.biz](https://re.ontheshore.biz). Every client, project and unit in it is sample data.
+The third option follows directly from that: if the leads are already split, claiming them needs only one tap. It is fast, and in exchange brokers lose the right to pick individual leads. Accepting takes the whole batch, and declining returns the whole batch to the system.
+
+<figure class="shot">
+  <img src="/projects/real-estate-crm-mobile-app/cach-3.en.png" alt="One tap takes all. Pros: one countdown and one shared deadline, one tap for every lead, and it matches how the company splits leads. Cons: no picking individual leads, and no lead names shown before accepting." loading="lazy" />
+  <figcaption>One tap takes all: one deadline, one tap, and no picking individual leads.</figcaption>
+</figure>
+
+We accepted that brokers would lose the choice of individual leads, and went with the third option.
+
+## 100% of allocated leads claimed, none missed
+
+Now a broker opens the app and sees a notice at the top of the Today screen: how many new leads are coming to them, how many are hot, which project they belong to, and how long is left. Below it are two buttons, Decline and Accept all. Tapping Accept all moves every lead straight into the client list with the status New, and the broker goes back to the buyer.
+
+On the company's side, every accept or decline is recorded in the system the moment the broker taps, so the manager knows who holds which lead without messaging anyone. A declined or expired batch goes to another broker, so in the end every lead is claimed.
+
+<figure class="shot">
+  <img src="/projects/real-estate-crm-mobile-app/ket-qua-iphone.en.jpg" alt="Three screens of the app side by side. First: a notice that 8 new leads will be allocated, with Decline and Accept all. Second: after accepting, a line reading Claimed 8 leads. Third: the reasons for declining, Too busy, Outside my area, Wrong project." loading="lazy" />
+  <figcaption>Left to right: the new-lead notice, leads claimed, choosing a reason to decline.</figcaption>
+</figure>
+
+## More screens
+
+<div class="gallery" tabindex="0" role="region" aria-label="More screens, scroll sideways">
+  <figure class="shot">
+    <a href="/projects/real-estate-crm-mobile-app/man-hinh-1.en.jpg"><img src="/projects/real-estate-crm-mobile-app/man-hinh-1.en.jpg" alt="Three screens of the app. The client list, one lead's profile, and the list of statuses to move that lead to." loading="lazy" /></a>
+    <figcaption>1 / 5 · Clients: the list, one lead's profile, changing a lead's status</figcaption>
+  </figure>
+  <figure class="shot">
+    <a href="/projects/real-estate-crm-mobile-app/man-hinh-2.en.jpg"><img src="/projects/real-estate-crm-mobile-app/man-hinh-2.en.jpg" alt="Three screens of the app. The project list, the detail page of a project on sale, and the inventory grid by tower and floor." loading="lazy" /></a>
+    <figcaption>2 / 5 · Projects: the list, one project in detail, inventory by tower and floor</figcaption>
+  </figure>
+  <figure class="shot">
+    <a href="/projects/real-estate-crm-mobile-app/man-hinh-3.en.jpg"><img src="/projects/real-estate-crm-mobile-app/man-hinh-3.en.jpg" alt="Three screens of the app. The detail page of a unit, the instalment calculator, and the new interest form." loading="lazy" /></a>
+    <figcaption>3 / 5 · Units: unit detail, instalment calculator, new interest form</figcaption>
+  </figure>
+  <figure class="shot">
+    <a href="/projects/real-estate-crm-mobile-app/man-hinh-4.en.jpg"><img src="/projects/real-estate-crm-mobile-app/man-hinh-4.en.jpg" alt="Three screens of the app. The conversation list, one conversation with a buyer, and the form for adding a lead." loading="lazy" /></a>
+    <figcaption>4 / 5 · Contact: conversations, a chat with a buyer, adding a lead</figcaption>
+  </figure>
+  <figure class="shot">
+    <a href="/projects/real-estate-crm-mobile-app/man-hinh-5.en.jpg"><img src="/projects/real-estate-crm-mobile-app/man-hinh-5.en.jpg" alt="Three screens of the app. The weekly calendar, the broker's account page, and the monthly KPI page." loading="lazy" /></a>
+    <figcaption>5 / 5 · Tracking: calendar, the broker's account, monthly KPI</figcaption>
+  </figure>
+</div>

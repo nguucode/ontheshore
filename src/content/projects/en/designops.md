@@ -11,7 +11,7 @@ facts:
   Team: "From 1 to 5–8 designers"
   Structure: "Hybrid: one practice, designers in product squads"
   Framework: "https://www.nngroup.com/articles/design-operations-101/"
-  Demo: "https://designops.ontheshore.biz"
+  Prototype: "https://designops.ontheshore.biz"
 order: 1.5
 draft: false
 ---
@@ -19,7 +19,7 @@ draft: false
 
 I joined as the only designer, and a year later I was leading a team of about eight. What got us there was not hiring fast. It was treating the team itself as something to design, with Nielsen Norman Group's [DesignOps 101](https://www.nngroup.com/articles/design-operations-101/) as the map. NN/g describes DesignOps as orchestrating and optimizing people, process and craft so design's value holds up at scale. In practice, for me, it meant one question asked over and over: what is stopping designers from designing?
 
-To show what that looks like day to day, I built a [live demo](https://designops.ontheshore.biz): an illustrative seven-person team, one Lead, two Seniors and four Juniors, mapped onto all 27 items, with who owns each one, how often it runs and a sample artefact. The people and numbers in it are made up; the way of working is the one described here.
+To show what that looks like day to day, I built a [live prototype](https://designops.ontheshore.biz): an illustrative seven-person team, one Lead, two Seniors and four Juniors, mapped onto all 27 items, with who owns each one, how often it runs and a sample artefact. The people and numbers in it are made up; the way of working is the one described here.
 
 ## When one designer is the whole department
 

@@ -1,58 +1,113 @@
 ---
 title: "Real-estate CRM Mobile App"
 role: "Senior Product Designer"
-year: "2026"
+year: "2025"
 cover: "/projects/real-estate-crm-mobile-app/cover.jpg"
-summary: "App CRM trên điện thoại cho sales bất động sản sơ cấp ở Việt Nam: nhận lead, xem bảng hàng, tính trả góp, tạo phiếu quan tâm. Flutter theo iOS 27, có bản web."
+summary: "App CRM trên điện thoại cho sales bất động sản sơ cấp. Lead trước chia bằng file Excel, nay về thẳng điện thoại: sales chạm một lần là nhận, công ty biết ngay ai đã nhận."
 facts:
-  Năm: "2026"
-  Thời gian: "2 tuần"
-  Vai trò: "Product, BA, design"
-  Team: "Tôi, cùng agent AI viết code"
-  Nền tảng: "Flutter, iOS 27: iPhone, iPad, iPhone Duo"
-  Dữ liệu: "Dữ liệu mẫu, không có backend"
-  Demo: "https://re.ontheshore.biz"
+  Năm: "2025"
+  Thời gian: "1 năm"
+  Vai trò: "Senior Product Designer"
+  Nền tảng: "Phone, Tablet"
+  Prototype: "https://re.ontheshore.biz"
   Figma: "https://www.figma.com/design/0sQH0JaUfSFxtl4ZvvyJ0t/Real-estate-Sale-Mobile-App"
 order: 2
 draft: false
 ---
 
-Sales bất động sản sơ cấp làm việc gần như cả ngày ngoài văn phòng: ở nhà mẫu, ở sự kiện mở bán, ở quán cà phê với khách. Máy tính để ở công ty, còn thứ luôn trong tay là chiếc điện thoại. Tôi muốn thử xem một sales chỉ cần mở điện thoại thì có chăm khách và tư vấn được trọn vẹn hay không, từ lúc nhận lead đến lúc khách ký hợp đồng mua bán.
+Ở dự án bất động sản này, trước khi có app, lead được chia bằng file Excel. Quản lý chia lead theo quy định của công ty, rồi nhắn cho mỗi sales một file danh sách khách phải gọi. Cách ấy có hai cái dở: sales nhận lead chậm, còn công ty thì không biết chắc lead nào đã có người nhận.
 
-Dự án làm một mình trong hai tuần, bắt đầu ngày 28/11/2026. Tôi viết spec, quyết nghiệp vụ và thiết kế; agent AI viết phần lớn code Flutter theo spec ấy, tôi duyệt từng thay đổi. App chỉ có front-end và dữ liệu mẫu, không có backend, không đăng nhập thật.
+## Những file Excel không đồng bộ
 
-## Nghiệp vụ trước màn hình
+Sales bất động sản sơ cấp ít khi ngồi một chỗ. Cả ngày họ ở ngoài, khi thì trực nhà mẫu, khi thì chạy sự kiện mở bán, khi thì ngồi cà phê với khách. Thứ theo họ suốt ngày chỉ có chiếc điện thoại. Mà đang dở câu chuyện với khách, điện thoại báo có một file Excel thì mấy ai mở ra xem ngay. Có mở thì bảng tính trên màn hình bé cũng khó đọc. Lead vì thế nằm chờ trong tin nhắn cho tới lúc sales rảnh tay.
 
-Trước khi vẽ gì, tôi cho chạy một đợt research về luồng giao dịch sơ cấp ở Việt Nam: lead đi từ đâu đến, công ty phân bổ lead cho sales ra sao, ngân hàng cho vay mua nhà dự án theo điều kiện nào (tôi lấy gói của Techcombank làm mẫu), và Luật Kinh doanh bất động sản 2023 cho phép thu tiền ở bước nào. Đọc xong, tôi chốt tám quyết định trong một buổi, rồi viết spec v0.1 gồm phạm vi, kiến trúc thông tin, data model, máy trạng thái cho lead, căn hộ và phiếu quan tâm, cùng công thức tính trả góp.
+Phía công ty còn bí hơn. File gửi đi rồi thì mỗi người giữ một bản, ai ghi gì vào bản của mình thì chỉ người ấy biết. Quản lý không nhìn thấy sales đã mở file chưa, đã nhận lead nào, đã gọi cho ai. Muốn biết chỉ còn cách nhắn hỏi từng người.
 
-Vài quyết định trong số đó định hình cả app. Lead hệ thống giao có 15 phút để nhận, quá hạn thì chuyển cho người khác, nên màn đầu tiên phải cho sales thấy đồng hồ đang chạy. Phiếu quan tâm không thu tiền, chỉ ghi nhận nguyện vọng của khách với một căn hoặc một sự kiện mở bán. Một lead chỉ thành khách khi ký hợp đồng mua bán; đã đặt cọc vẫn còn là lead, vì cọc còn có thể huỷ. KPI chỉ giữ hai chỉ số chính là số khách chốt căn và doanh số, phần còn lại xếp xuống dưới.
+## Chi nhánh nào cũng để rơi khoảng hai phần ba số lead
 
-## Năm tab
+Lead chia xuống rồi bị sót, mà không ai biết sót ở tay người nào để lấy lại giao cho người khác.
 
-App có năm tab: Hôm nay, Khách, Dự án, Tin nhắn và KPI. Hôm nay trả lời câu hỏi "giờ phải làm gì trước": lead chờ nhận kèm đồng hồ đếm ngược, việc trong ngày, KPI tóm tắt và phiếu đang chờ duyệt. Khách gộp lead và khách đã mua vào một danh sách có ô tìm kiếm, vì sales tìm người theo tên hoặc số điện thoại chứ ít khi theo trạng thái. Dự án đi từ danh sách xuống chi tiết dự án, bảng hàng theo toà và tầng, rồi đến từng căn. Tin nhắn cho sales gửi thẳng thẻ căn, bảng trả góp hay phiếu quan tâm vào hội thoại với khách.
+Nhìn vào đó, tôi gom bài toán lại còn hai việc. Sales phải nhận được lead ngay trên điện thoại. Và công ty phải biết chắc lead nào đã có người nhận.
 
-Các công cụ dùng ở nhiều nơi mở dạng sheet: tính trả góp, tạo phiếu quan tâm, yêu cầu dịch vụ giấy tờ và thêm lead. Tính trả góp mở từ chi tiết căn thì điền sẵn giá căn và gói vay của dự án.
+Muốn vậy thì việc nhận lead phải diễn ra trong app và có giờ giấc hẳn hoi: mỗi đợt lead giao xuống đều có hạn nhận, quá hạn mà sales chưa trả lời thì lead chuyển sang người khác. Lead lại hay về đúng lúc sales đang tiếp khách, nên màn hình đầu tiên phải cho họ biết ngay bốn điều, chỉ bằng một cái liếc mắt:
 
-## Luật nằm trong app
+- Có bao nhiêu lead mới.
+- Trong đó mấy lead nóng.
+- Lead thuộc dự án nào.
+- Còn bao lâu thì hết hạn nhận.
 
-Phần tôi dành nhiều thời gian nhất là đưa luật vào chính các thao tác, để sales khỏi phải nhớ. Điều 23 Luật Kinh doanh bất động sản 2023 chỉ cho thu cọc khi dự án đã đủ điều kiện kinh doanh. Vì thế với dự án chưa đủ điều kiện, app không cho tạo phiếu quan tâm căn, chỉ cho đăng ký sự kiện mở bán, kèm một dòng giải thích lý do.
+## Ba cách bày lead chờ nhận
 
-Bảng hàng cũng có luật riêng. Chỉ căn còn trống mới tạo phiếu được. Một căn không thể bị hai lead cùng cọc: khi sales chuyển lead sang "Đã cọc", app chỉ lấy căn khách quan tâm mà còn trống, không còn căn nào thì từ chối và báo lý do. Lead đã cọc đổi sang trạng thái khác trước khi ký hợp đồng thì căn trở về còn trống.
+Cả nhóm đưa ra ba cách rồi ngồi lại cân từng cách. Thước đo chỉ có một câu hỏi: đang tiếp khách, sales phải chạm mấy lần mới nhận xong lead?
 
-Máy tính trả góp theo giới hạn của ngân hàng: vay để ở tối đa 80% giá trị, vay tích sản 75%, thời hạn và ân hạn gốc cũng có trần riêng. Gói vay của dự án chỉ được siết chặt hơn giới hạn của ngân hàng, không được nới ra. Lãi suất sau ưu đãi là giả định để demo, vì ngân hàng không công bố con số này.
+- **Từng lead một.** Lead nào cũng có một dòng riêng, một đồng hồ đếm ngược riêng và hai nút Nhận, Từ chối.
+- **Ba lead gấp nhất.** Màn Hôm nay chỉ báo tổng số lead đang chờ và đưa lên ba lead sắp hết hạn. Muốn xem số còn lại thì vào trang Xem tất cả.
+- **Một chạm nhận hết.** Tất cả lead mới gom vào một thông báo, chung một đồng hồ, bên dưới là hai nút Từ chối và Nhận tất cả.
 
-## Một app, ba khung máy
+<figure class="shot">
+  <img src="/projects/real-estate-crm-mobile-app/ba-cach.vi.png" alt="Ba màn hình đặt cạnh nhau. Từng lead một: mỗi lead một dòng có đồng hồ và hai nút. Ba lead gấp nhất: tổng số lead và ba dòng có nút Nhận. Một chạm nhận hết: một thông báo tám lead mới với hai nút Từ chối và Nhận tất cả." loading="lazy" />
+  <figcaption>Cùng tám lead mới, bày theo ba cách: từng lead, ba lead gấp nhất, một thông báo.</figcaption>
+</figure>
 
-App dựng theo hướng dẫn thiết kế iOS 27, chạy được trên iPhone, iPad và iPhone Duo, máy gập có màn ngoài và màn trong. Trên iPad, danh sách nằm cạnh chi tiết. Trên iPhone Duo, tôi theo bộ kit iOS 27 của Apple: thanh trên bỏ hẳn, mọi nút của trang và tab bar dồn vào một cột dọc bên phải, mỗi nút một hình tròn 48pt. Quyết định này kéo theo việc rà lại mọi trang, vì nút Lưu, nút Quay lại hay thông báo toast trước đây đều giả định có thanh trên và thanh dưới.
+## Hai cách đầu vướng cùng một chỗ
 
-Bản web trên re.ontheshore.biz đặt app trong một khung thiết bị, có nút đổi iPhone, iPad, iPhone Duo, đổi Sáng và Tối, đổi tiếng Việt và tiếng Anh. Ảnh dự án và nhà mẫu là ảnh có giấy phép mở, ghi rõ tác giả; tôi không dùng ảnh quảng cáo của chủ đầu tư.
+Cách thứ nhất nhìn trên giấy thì rõ ràng, lead nào ra lead ấy. Nhưng một sales có thể được giao hơn mười lead một ngày. Mười lead là mười dòng, mười cái đồng hồ cùng chạy, mười lần bấm Nhận, trong lúc khách đang ngồi ngay trước mặt.
 
-## Cách làm với AI
+<figure class="shot">
+  <img src="/projects/real-estate-crm-mobile-app/cach-1.vi.png" alt="Cách từng lead một. Ưu điểm: thấy rõ từng lead, nhận hay từ chối riêng từng lead. Nhược điểm: mười đồng hồ chạy cùng lúc, mười lead là mười lần chạm, danh sách dài đẩy các mục khác xuống dưới." loading="lazy" />
+  <figcaption>Từng lead một: rõ và chọn được từng lead, đổi lại mỗi lead một lần chạm.</figcaption>
+</figure>
 
-Agent viết code nhanh hơn tôi đọc, nên tôi dựa vào các bước kiểm hơn là vào trí nhớ của mình. Mỗi phần giao diện làm xong được review theo DESIGN.md của dự án ba lượt, review rồi sửa rồi review lại, trước khi coi là xong. Sau mỗi đợt lớn tôi cho một agent khác audit toàn bộ repo rồi tự kiểm lại từng phát hiện; hai đợt audit đầu tìm ra 22 lỗi, trong đó có lỗi để hai lead cùng cọc một căn trong dữ liệu mẫu. Bộ test hiện có 103 test, gồm cả test bấm qua cả năm tab.
+Cách thứ hai gọn mắt hơn hẳn. Có điều sales vẫn phải duyệt từng lead, y như cách thứ nhất, chỉ là ít dòng hơn. Màn hình chỉ có ba dòng còn dễ gây hiểu lầm: sales tưởng mình chỉ có ba lead, còn số lead ở trang sau thì dễ bị bỏ quên.
 
-Có những thứ chỉ thấy khi chạy trên máy. Trên iOS simulator, bàn phím đẩy tab bar nổi lên nằm giữa ô nhập và bàn phím, nút quay lại của hội thoại ghi sai tên tab khi mở từ Khách. Các lỗi ấy không lộ ra trên bản web.
+<figure class="shot">
+  <img src="/projects/real-estate-crm-mobile-app/cach-2.vi.png" alt="Cách ba lead gấp nhất. Ưu điểm: tám lead chỉ chiếm một thẻ, lead sắp hết hạn nằm trên cùng. Nhược điểm: vẫn phải bấm Nhận cho từng lead, dễ tưởng mình chỉ có ba lead, lead thứ tư trở đi nằm ở trang khác." loading="lazy" />
+  <figcaption>Ba lead gấp nhất: màn hình gọn, nhưng vẫn nhận từng lead và khuất lead thứ tư.</figcaption>
+</figure>
 
-## Demo
+Ngồi so hai cách, chúng tôi mới nhận ra cả hai cùng dựa trên một giả định, rằng sales là người chọn lead. Thực tế thì ngược lại. Lead đã được hệ thống chia sẵn theo quy định của công ty, phần của ai người nấy nhận, nhận xong là đi chăm khách. Sales đâu cần ngồi chọn.
 
-Bản chạy thử ở [re.ontheshore.biz](https://re.ontheshore.biz). Toàn bộ khách, dự án và căn hộ trong app là dữ liệu mẫu.
+Cách thứ ba đi thẳng từ chỗ đó: đã chia sẵn rồi thì nhận chỉ cần một lần chạm. Cách này nhanh, đổi lại sales không còn quyền lựa từng lead, đã nhận là nhận hết, đã từ chối là trả lại hết cho hệ thống.
+
+<figure class="shot">
+  <img src="/projects/real-estate-crm-mobile-app/cach-3.vi.png" alt="Cách một chạm nhận hết. Ưu điểm: một đồng hồ và một hạn nhận chung, một lần chạm cho mọi lead, đúng cách công ty đang chia lead. Nhược điểm: không chọn được từng lead, không thấy tên từng lead trước khi nhận." loading="lazy" />
+  <figcaption>Một chạm nhận hết: một hạn, một lần chạm, đổi lại không chọn được từng lead.</figcaption>
+</figure>
+
+Chúng tôi chấp nhận để sales mất quyền lựa từng lead, và chọn cách thứ ba.
+
+## Tỉ lệ nhận phân bổ 100%, không còn sót lead
+
+Bây giờ sales mở app là thấy ngay một thông báo ở đầu màn Hôm nay: có bao nhiêu lead mới sắp về tay mình, trong đó mấy lead nóng, thuộc dự án nào, còn bao lâu thì hết hạn. Bên dưới là hai nút Từ chối và Nhận tất cả. Bấm Nhận tất cả, toàn bộ lead vào thẳng danh sách khách với trạng thái Mới, sales quay lại tiếp khách.
+
+Phía công ty, mọi lần nhận hay từ chối đều được ghi lên hệ thống ngay lúc sales bấm, nên quản lý biết lead nào đang ở tay ai mà khỏi phải nhắn hỏi từng người. Lead bị từ chối hoặc quá hạn thì hệ thống chuyển cho người khác, rốt cuộc lead nào cũng có người nhận.
+
+<figure class="shot">
+  <img src="/projects/real-estate-crm-mobile-app/ket-qua-iphone-2.vi.jpg" alt="Ba màn hình của app đặt cạnh nhau. Màn thứ nhất: thông báo 8 lead mới sẽ được phân bổ, kèm hai nút Từ chối và Nhận tất cả. Màn thứ hai: sau khi nhận, hiện dòng Đã nhận 8 lead. Màn thứ ba: danh sách lý do từ chối gồm Đang quá tải, Ngoài khu vực phụ trách, Không phù hợp dự án." loading="lazy" />
+  <figcaption>Từ trái sang: thông báo lead mới, nhận thành công, chọn lý do khi từ chối.</figcaption>
+</figure>
+
+## Những màn hình khác
+
+<div class="gallery" tabindex="0" role="region" aria-label="Những màn hình khác, cuộn ngang">
+  <figure class="shot">
+    <a href="/projects/real-estate-crm-mobile-app/man-hinh-1.vi.jpg"><img src="/projects/real-estate-crm-mobile-app/man-hinh-1.vi.jpg" alt="Ba màn hình của app. Danh sách khách hàng, hồ sơ của một lead, và danh sách trạng thái để đổi cho lead đó." loading="lazy" /></a>
+    <figcaption>1 / 5 · Khách hàng: danh sách, hồ sơ một lead, đổi trạng thái lead</figcaption>
+  </figure>
+  <figure class="shot">
+    <a href="/projects/real-estate-crm-mobile-app/man-hinh-2.vi.jpg"><img src="/projects/real-estate-crm-mobile-app/man-hinh-2.vi.jpg" alt="Ba màn hình của app. Danh sách dự án, trang chi tiết một dự án đang mở bán, và bảng hàng xếp theo toà và tầng." loading="lazy" /></a>
+    <figcaption>2 / 5 · Dự án: danh sách, chi tiết dự án, bảng hàng theo toà và tầng</figcaption>
+  </figure>
+  <figure class="shot">
+    <a href="/projects/real-estate-crm-mobile-app/man-hinh-3.vi.jpg"><img src="/projects/real-estate-crm-mobile-app/man-hinh-3.vi.jpg" alt="Ba màn hình của app. Trang chi tiết một căn hộ, bảng tính trả góp, và mẫu tạo phiếu quan tâm." loading="lazy" /></a>
+    <figcaption>3 / 5 · Căn hộ: chi tiết căn, tính trả góp, tạo phiếu quan tâm</figcaption>
+  </figure>
+  <figure class="shot">
+    <a href="/projects/real-estate-crm-mobile-app/man-hinh-4.vi.jpg"><img src="/projects/real-estate-crm-mobile-app/man-hinh-4.vi.jpg" alt="Ba màn hình của app. Danh sách tin nhắn, một hội thoại với khách, và mẫu thêm lead mới." loading="lazy" /></a>
+    <figcaption>4 / 5 · Liên lạc: danh sách tin nhắn, hội thoại với khách, thêm lead mới</figcaption>
+  </figure>
+  <figure class="shot">
+    <a href="/projects/real-estate-crm-mobile-app/man-hinh-5.vi.jpg"><img src="/projects/real-estate-crm-mobile-app/man-hinh-5.vi.jpg" alt="Ba màn hình của app. Lịch hẹn theo tuần, trang tài khoản của sales, và KPI tháng." loading="lazy" /></a>
+    <figcaption>5 / 5 · Theo dõi: lịch hẹn, tài khoản của sales, KPI tháng</figcaption>
+  </figure>
+</div>
