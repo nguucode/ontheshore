@@ -132,8 +132,8 @@ const apps: Item[] = [
 ];
 
 export const groups = [
+  { kind: "Figma", heading: { vi: "Templates", en: "Templates" }, items: figmaTemplates },
   { kind: "App", heading: { vi: "Apps", en: "Apps" }, items: apps },
-  { kind: "Figma", heading: { vi: "Figma — Templates", en: "Figma — Templates" }, items: figmaTemplates },
 ];
 
 export const all = groups.flatMap((g) => g.items.map((it) => ({ ...it, kind: it.kind ?? g.kind })));

@@ -11,7 +11,7 @@ facts:
   Tools: "Claude Code, Storybook, Figma"
   Method: "Shape Up, Wayfinder"
 order: 2
-draft: false
+draft: true
 ---
 
 AccountKit is a SaaS company for accounting firms in Australia. Its CEO set the team a clear expectation: use AI to get the product to customers faster. When I looked at how we worked, the slowest part was not development. It was the design process. The CEO had the ideas but could only describe them in meetings, and then waited a long time for the PO, BA and designer to turn them into a design prototype worth reviewing. So what I proposed was to **give the people with the ideas a way to show them themselves**, as a running prototype instead of a Figma file I had drawn.
