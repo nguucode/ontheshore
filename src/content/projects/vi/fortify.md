@@ -2,138 +2,142 @@
 title: "Fortify - Insurance CRM"
 role: "Senior UI/UX Designer"
 year: "2025"
-summary: "CRM cho một đại lý bảo hiểm khởi nghiệp của người Việt ở Mỹ. Bốn người làm trong sáu tháng, AI dựng theo spec, mọi thứ AI làm ra qua sáu lớp kiểm."
+summary: "Hệ thống CRM cho một đại lý bảo hiểm của người Việt tại Mỹ, giúp nhân viên phát hiện sớm những hợp đồng sắp tăng phí khi tái tục để kịp tìm phương án khác cho khách hàng."
 cover: "/projects/fortify/cover.jpg"
 facts:
   Năm: "2025"
   Thời gian: "6 tháng"
   Vai trò: "Senior UI/UX Designer"
-  Team: "1 lead, 1 designer, 2 fullstack"
-  Quy trình: "Wayfinder, AI dựng theo spec"
-  Công cụ: "Claude Code, Impeccable, React"
   Prototype: "https://crm.ontheshore.biz"
   Figma: "https://www.figma.com/design/ih4jWNE0Hdl5CyKJhlr6c8/Fortify---CRM"
 order: 3
 draft: false
 ---
 
-Năm 2025, một công ty khởi nghiệp của người Việt mở đại lý bảo hiểm tại Mỹ, bán cho chính cộng đồng người Việt bên ấy. Trước khi có dòng code nào, CEO đã đem ý tưởng đi trình bày với vài đối tác. Phản hồi tốt, đủ để công ty quyết làm nhanh. Yêu cầu giao xuống gói trong một câu: ra MVP sớm nhất có thể.
+Ở Mỹ, hợp đồng bảo hiểm xe hay bảo hiểm nhà thường chỉ có thời hạn sáu tháng hoặc một năm. Khi hết thời hạn, hợp đồng được gia hạn thêm một kỳ mới, trong ngành gọi là tái tục, và cứ mỗi lần tái tục, hãng bảo hiểm lại có quyền điều chỉnh mức phí. Suốt ba năm từ 2022 đến 2024, phí bảo hiểm xe tại Mỹ lần lượt tăng 14,2%, 20,3% rồi 11,3%. Vậy khách hàng biết tin tăng phí bằng cách nào? Phần lớn là qua tờ thông báo mà hãng bảo hiểm gửi về nhà, khi ngày hết hạn đã cận kề. Đến lúc ấy, đại lý dù muốn tìm cho khách hàng một hãng bảo hiểm khác cũng không còn kịp nữa, và không ít khách hàng đã rời bỏ đại lý chỉ vì chuyện này.
 
-Thời hạn sáu tháng. Nhân sự bốn người: một trưởng nhóm, một designer là tôi, hai lập trình viên fullstack. Sản phẩm là một CRM cho nhân viên đại lý, đặt tên Fortify.
+## Danh sách hợp đồng sắp hết hạn
 
-## Cách làm
+Tại đại lý, người phụ trách việc tái tục là Account Manager, tức nhân viên chăm sóc khách hàng sau khi hợp đồng đã được ký. Theo những gì tôi tìm hiểu được, công việc này thường bắt đầu từ danh sách hợp đồng sắp hết hạn trong phần mềm quản lý đại lý. Account Manager mở danh sách ấy ra rồi rà soát từng dòng một. Khổ nỗi, mức thay đổi phí bảo hiểm chỉ xuất hiện sau khi hãng bảo hiểm gửi thông tin của kỳ mới về. Trước thời điểm đó, một hợp đồng sắp tăng phí rất mạnh và một hợp đồng giữ nguyên mức phí trông chẳng khác gì nhau. Không có căn cứ nào để ưu tiên, Account Manager đành xử lý lần lượt theo ngày hết hạn.
 
-Khối việc thì nhiều. Một hợp đồng bảo hiểm đi qua ngần ấy chặng: lead, cơ hội bán, báo giá, ký, phục vụ trong kỳ, rồi tái tục trước ngày hết hạn. Chặng nào cũng có người phụ trách, có quy định riêng, có quy định còn khác nhau giữa các bang. Làm theo lối cũ, thiết kế xong mới chuyển lập trình, lập trình xong mới đưa CEO duyệt, thì hết sáu tháng may ra được một vòng.
+Thông tin của kỳ mới thường về đến đại lý khi hợp đồng chỉ còn khoảng một tháng nữa là hết hạn. Liệu pháp luật có buộc hãng bảo hiểm phải thông báo sớm hơn không? Hầu như là không. Lấy bang Texas làm ví dụ: khi phí bảo hiểm nhà tăng từ 10% trở lên, hãng bảo hiểm chỉ cần thông báo trước 30 ngày, mà thông báo ấy lại được gửi cho khách hàng chứ không phải cho đại lý. Trong khi đó, để tìm được một hãng bảo hiểm khác, đại lý phải tập hợp lại hồ sơ của khách hàng, gửi yêu cầu đến từng hãng, chờ nhận báo giá, rồi còn phải hẹn khách hàng để tư vấn. Nếu chỉ có một hợp đồng thì trong ba, bốn tuần có lẽ vẫn xoay xở được. Nhưng nếu hàng chục hợp đồng cùng tăng phí trong một tháng thì sao?
 
-Ngay tuần đầu, nhóm thống nhất dùng AI ở mọi khâu dùng được, còn quyết định thì người làm. Công việc tổ chức theo wayfinder, kể ở phần dưới.
+Chưa hết, việc đi tìm hãng bảo hiểm khác thuộc trách nhiệm của ai cũng không rõ ràng. Account Manager là người chăm sóc khách hàng, nhưng lấy báo giá từ các hãng bảo hiểm lại là chuyên môn của Producer, tức nhân viên kinh doanh. Producer thì đang dồn sức bán hợp đồng mới, bởi hoa hồng của hợp đồng mới cao hơn hoa hồng tái tục. Kết quả là những hợp đồng tăng phí thường bị bỏ lửng giữa hai bên, cho đến khi chính khách hàng gọi điện đến hỏi.
 
-Vai của tôi cũng khác mọi khi. Tôi ngồi với CEO để chốt nghiệp vụ, ngồi với hai bạn lập trình để chốt cách dựng, và tự viết front-end. Prototype đưa CEO xem với code giao cho dev là một, không ai phải dựng lại từ hình.
+## Khách hàng chỉ biết tin qua thông báo của hãng bảo hiểm
 
-## Vẽ bản đồ trước
+Hãy thử đặt mình vào vị trí của khách hàng. Một ngày nọ, họ nhận được thông báo của hãng bảo hiểm cho biết phí bảo hiểm kỳ tới sẽ tăng, trong khi đại lý chưa hề liên lạc với họ. Khách hàng của đại lý là người Việt, nhiều người vẫn quen gọi điện hỏi đại lý bằng tiếng Việt hơn là tự đọc giấy tờ của hãng bảo hiểm. Đến khi họ gọi thì ngày hết hạn chỉ còn cách một, hai tuần, và đại lý ngoài việc giải thích ra thì không thể làm gì hơn. Lần sau, liệu họ có còn chờ đại lý nữa không, hay sẽ tự mình đi tìm hiểu giá ở nơi khác? Số liệu khảo sát nghiêng về khả năng thứ hai: trong năm 2025, có đến 57% người mua bảo hiểm xe tại Mỹ đã tìm hiểu giá ở nơi khác.
 
-Wayfinder bắt đầu từ đích. Đích của Fortify viết thành một đoạn: kiến trúc thông tin và toàn bộ user story của MVP, lưu dạng dữ liệu có cấu trúc trong repo, để thiết kế và lập trình cùng dựa vào một nguồn.
+Còn đối với chủ đại lý, mỗi khách hàng rời đi đồng nghĩa với việc mất toàn bộ khoản hoa hồng tái tục của những năm tiếp theo, chưa kể chi phí để tìm một khách hàng mới bù vào. Thế nhưng chủ đại lý chỉ nhìn thấy tỉ lệ giữ chân khách hàng trong báo cáo cuối kỳ, khi mọi chuyện đã không thể cứu vãn.
 
-Từ đích, nhóm lần ngược ra chín quyết định phải có trước màn hình đầu tiên: object model, ma trận phân quyền, sitemap, cách chia epic, định dạng spec, dữ liệu mẫu, cùng vài việc nhỏ hơn. Mỗi quyết định là một ticket. Ticket cần hiểu nghiệp vụ thì kèm một đợt research. Ticket cần chọn hướng thì qua một buổi grilling: AI hỏi vặn từng giả định, hỏi tới khi CEO hoặc tôi trả lời gọn trong một câu, hoặc nhận là chưa biết.
+## Ba yêu cầu đối với việc tái tục
 
-Câu hỏi khó vì thế lộ ra sớm, lúc sửa còn rẻ. Có một câu đổi hẳn hướng sản phẩm, kể ở phần kiến trúc thông tin.
+Vậy Fortify cần làm được những gì để đại lý không còn rơi vào thế bị động? Từ những điều đã tìm hiểu, tôi đặt ra ba yêu cầu.
 
-<figure class="shot">
-  <img src="/projects/fortify/wayfinder.vi.svg" alt="Bản đồ wayfinder của Fortify: chín ticket xếp ba cột, hai ticket research, năm ticket grilling và hai ticket prototype, cùng dẫn về đích: kiến trúc thông tin và toàn bộ user story lưu dạng dữ liệu trong repo" loading="lazy" />
-  <figcaption>Mỗi loại câu hỏi một loại ticket: research để hiểu nghiệp vụ, grilling để chọn hướng, prototype khi phải nhìn thấy mới chốt được.</figcaption>
-</figure>
+- Mỗi hợp đồng sắp hết hạn phải trở thành một công việc cụ thể, có người phụ trách, có thời hạn, và được khởi tạo đủ sớm để đại lý còn kịp tìm hãng bảo hiểm khác.
+- Những hợp đồng có nguy cơ mất khách hàng phải được hệ thống đưa lên trước, thay vì để Account Manager tự rà soát.
+- Khi cần tìm hãng bảo hiểm khác, công việc phải được chuyển giao cho Producer mà không ai phải nhập lại thông tin, đồng thời mọi người đều biết công việc đang do ai xử lý.
 
-## Từ CEO đến lập trình viên
+Bên cạnh đó còn một ràng buộc mà tôi phải tôn trọng. Toàn bộ dữ liệu về hợp đồng, thời hạn và phí bảo hiểm vốn đã được lưu trong phần mềm quản lý đại lý. Nếu Fortify lưu thêm một bản nữa, nhân viên sẽ phải đối chiếu hai nơi mỗi ngày, và chắc chắn không ai mong muốn điều đó. Vì vậy, Fortify chỉ đọc dữ liệu hợp đồng từ phần mềm quản lý đại lý, còn nhiệm vụ chính của nó là quản lý những công việc phát sinh xung quanh hợp đồng.
 
-Quy trình gồm năm bước, lặp lại suốt sáu tháng.
+## Tái tục là một công việc có thời hạn
 
-1. Làm việc với CEO. Buổi nào cũng phải ra một thứ viết thành chữ: một quy định nghiệp vụ, một câu trả lời cho ticket, hoặc một user story. Chưa viết ra thì chưa vẽ.
-2. Viết story. Backlog chốt ở 16 epic, 201 user story. Story nào cũng có tiêu chí nghiệm thu và đủ ba trạng thái trống, đang tải, lỗi. Khoảng 45 quy định nghiệp vụ tách ra một file riêng, quy định nào cũng ghi nguồn.
-3. Viết định hướng thiết kế. Một trang nói rõ giao diện thuộc loại gì, màu dùng vào việc gì, số hiển thị ra sao, và một chi tiết nhận diện màn hình nào cũng phải có. Các vòng review về sau đều lấy trang này làm chuẩn.
-4. Dựng theo đợt. Story chia thành từng đợt. Claude Code dựng màn hình từ story và quy định; Impeccable, một skill review thiết kế, so kết quả với bản định hướng.
-5. Bàn giao. Hai lập trình viên nhận repo: front-end chạy được, spec nằm ngay cạnh code. Phần của họ là phía sau giao diện.
+Tôi tách việc tái tục ra khỏi hợp đồng. Hợp đồng vẫn giữ nguyên hiệu lực cho đến ngày cuối cùng của thời hạn. Còn việc tái tục được quản lý như một công việc riêng, có tên là Renewal, do hệ thống tự động khởi tạo trước ngày hết hạn. Vậy khởi tạo trước bao lâu là đủ? Điều đó phụ thuộc vào loại hợp đồng. Với bảo hiểm cá nhân như bảo hiểm xe và bảo hiểm nhà, Renewal được khởi tạo trước 45 ngày. Với hợp đồng của doanh nghiệp nhỏ, con số này là 60 ngày, còn với doanh nghiệp lớn là 90 ngày. Riêng bảo hiểm nhà ở tại bang Florida được khởi tạo trước tận 120 ngày, bởi luật của bang yêu cầu hãng bảo hiểm phải thông báo trước 120 ngày nếu từ chối tái tục, mà đại lý thì không thể nắm thông tin muộn hơn hãng bảo hiểm được.
 
-Bàn giao hay vỡ ở những chỗ không ai vẽ: bảng trống thì hiện gì, ai được huỷ một hợp đồng. Ở Fortify, mấy chỗ ấy đã nằm trong story từ trước khi có màn hình, dev hỏi thì mở repo là thấy. Trong app còn có menu Product đọc thẳng các file spec; đang ở màn hình nào cũng lần được về story sinh ra nó.
+Mỗi Renewal lần lượt trải qua sáu bước: sắp đến hạn, đang xem xét, đang tìm hãng bảo hiểm khác, đã tư vấn cho khách hàng, đã có quyết định và hoàn tất. Trên mỗi Renewal luôn hiển thị tên Account Manager phụ trách cùng số ngày còn lại. Khi khách hàng đã quyết định xong, Renewal có nên được đóng ngay không? Theo tôi là chưa nên. Renewal chỉ được đóng khi phần mềm quản lý đại lý xác nhận hợp đồng của kỳ mới đã được cấp. Nhờ vậy, sẽ không có hợp đồng nào bị xem là đã xong trong khi thủ tục vẫn còn dang dở.
 
 <figure class="shot">
-  <img src="/projects/fortify/ceo-to-dev.vi.svg" alt="Năm bước nối nhau: CEO và designer viết quy định ra chữ, designer viết story có tiêu chí nghiệm thu, designer viết định hướng thiết kế, Claude Code dựng theo đợt và Impeccable review theo định hướng, lập trình viên nhận repo; vòng đỏ từ bước dựng quay về bước story: story mơ hồ thì sửa story, không sửa màn hình" loading="lazy" />
-  <figcaption>Năm bước, lặp lại ở mọi đợt dựng.</figcaption>
+  <img src="/projects/fortify/moc-renewal.vi.svg" alt="Trục thời gian chạy về ngày hết hạn: Renewal được khởi tạo trước 120 ngày với bảo hiểm nhà ở tại Florida, 90 ngày với doanh nghiệp lớn, 60 ngày với doanh nghiệp nhỏ, 45 ngày với bảo hiểm cá nhân; bên dưới là sáu bước của một Renewal, bước hoàn tất chỉ đạt khi phần mềm quản lý đại lý xác nhận hợp đồng của kỳ mới" loading="lazy" />
+  <figcaption>Thời điểm khởi tạo Renewal theo từng loại hợp đồng và sáu bước xử lý.</figcaption>
 </figure>
 
-## Kiểm những gì AI làm ra
+## Hợp đồng có nguy cơ được ưu tiên hiển thị
 
-Thứ AI làm ra phải qua sáu lớp kiểm mới được nhận, mỗi lớp bắt một loại lỗi.
+Làm thế nào để Account Manager biết nên xử lý hợp đồng nào trước? Trong danh sách Renewals, những hợp đồng có nguy cơ mất khách hàng được hệ thống đánh dấu riêng. Một Renewal sẽ được xếp vào nhóm nguy cơ cao nếu thuộc một trong các trường hợp sau:
 
-- Kiểm spec. Một validator đọc thư mục `spec/`, báo lỗi khi story thiếu tiêu chí nghiệm thu, thiếu trạng thái, hoặc trỏ tới màn hình không có trong sitemap.
-- Viết test trước. Quy định như "chốt được cơ hội thì tạo kỳ hạn đã ký, chờ hệ thống của đại lý xác nhận" được viết thành test trước khi có code. Lúc đóng dự án có 168 test pass.
-- Review thiết kế. Impeccable chụp màn hình desktop và mobile, so với bản định hướng, kết luận "sửa" hoặc "ship" kèm danh sách việc.
-- Quét accessibility theo WCAG 2.2 AA trên mọi route, ở hai cỡ màn hình. Lần quét cuối không còn lỗi.
-- Review code, tìm những lỗi giao diện không lộ ra: dữ liệu tải hai lần, cache không làm mới, file CSV xuất ra có thể bị chèn công thức.
-- Lớp cuối là tôi.
+- Phí bảo hiểm của kỳ mới tăng từ 10% trở lên.
+- Khách hàng đã yêu cầu bồi thường trong kỳ sắp hết hạn.
+- Hãng bảo hiểm đã thông báo từ chối tái tục.
+- Hợp đồng đang bị cảnh báo có thể bị huỷ.
+- Căn nhà ở Florida đang được bảo hiểm bởi Citizens, tổ chức do chính quyền bang thành lập dành cho những trường hợp không hãng bảo hiểm tư nhân nào chấp nhận.
 
-Các lớp tự động bắt được thanh giai đoạn tô nhầm màu xanh hành động, cột bị cắt khi ghim sidebar, logo sai trên header. Cái chúng không bắt được là những câu spec chưa trả lời, kiểu ai được gộp hai account làm một. Để mặc, AI sẽ tự chọn một đáp án nghe rất xuôi tai. Việc của tôi là nhận ra chỗ đó là một quyết định, mang về hỏi CEO, rồi ghi lại kèm lý do.
-
-Story viết rõ thì AI dựng đúng ngay lần đầu. Story viết mơ hồ thì trả giá ở vòng review, đắt hơn nhiều so với ngồi viết lại cho rõ.
+Mức nguy cơ được hiển thị ngay trên từng dòng, bên cạnh mức thay đổi phí bảo hiểm tính theo cả số tiền lẫn tỉ lệ phần trăm. Nhờ đó, chỉ cần mở danh sách, Account Manager đã biết hôm nay cần gọi điện cho khách hàng nào trước.
 
 <figure class="shot">
-  <img src="/projects/fortify/review-layers.vi.svg" alt="Sáu lớp kiểm xếp hàng ngang, mỗi lớp ghi bắt được gì: kiểm spec, test viết trước, review thiết kế, quét accessibility, review code, và lớp cuối là designer, bắt những quyết định spec chưa đưa ra" loading="lazy" />
-  <figcaption>Lớp cuối là lớp duy nhất không tự động.</figcaption>
+  <img src="/projects/fortify/renewals.jpg" alt="Danh sách Renewals ở vai trò Account Manager: khung cảnh báo ở đầu trang, mỗi dòng có ngày hết hạn, phí bảo hiểm kỳ cũ và kỳ mới, mức thay đổi theo số tiền và phần trăm, cùng mức nguy cơ" loading="lazy" />
+  <figcaption>Danh sách Renewals: mức thay đổi phí bảo hiểm và mức nguy cơ nằm ngay trên từng dòng.</figcaption>
 </figure>
 
-## Kiến trúc thông tin
-
-Research đợt đầu ghi nhận: đại lý ở Mỹ đã quản lý hợp đồng, kỳ hạn và hoa hồng trong phần mềm quản lý đại lý, và không ai muốn giữ thêm bản thứ hai để ngồi dò cho khớp. Fortify vì vậy không làm lại phần ấy. Hợp đồng hiển thị dạng chỉ đọc, kèm dấu lần đồng bộ gần nhất. Fortify lo phần việc quanh hợp đồng: lead, cơ hội bán và báo giá, tái tục như một đầu việc có hạn, yêu cầu dịch vụ, giấy chứng nhận bảo hiểm, bồi thường.
-
-Sitemap chia theo cách nhân viên đại lý sắp ngày làm việc, không theo bảng trong cơ sở dữ liệu.
+Khi mở trang chi tiết của một Renewal, Account Manager sẽ thấy kỳ sắp hết hạn và kỳ mới được đặt cạnh nhau, gồm ngày hiệu lực, phí bảo hiểm và mức chênh lệch, kèm theo lý do khiến hợp đồng bị xếp vào nhóm nguy cơ cao. Nếu hãng bảo hiểm chưa gửi điều khoản của kỳ mới thì sao? Khi đó, trang sẽ ghi rõ đại lý đang chờ thông tin từ hãng nào. Ngoài ra, tab Compare liệt kê từng điều khoản của hai kỳ để tiện đối chiếu. Trước khi gọi điện, Account Manager đã có thể trả lời câu hỏi mà khách hàng nào cũng sẽ đặt ra: phí bảo hiểm tăng là do giá tăng, hay do quyền lợi bảo hiểm đã thay đổi?
 
 <figure class="shot">
-  <img src="/projects/fortify/sitemap.vi.svg" alt="Sitemap của Fortify: thanh trên có Office, tìm kiếm, thông báo và tài khoản; Today và Inbox; năm nhóm Khách hàng, Bán hàng, Hợp đồng, Công việc, Phân tích cùng các trang; Product và Settings ở chân; bốn vai trỏ tới nơi họ làm việc: Admin tới Settings, Producer tới Bán hàng, Account Manager tới Hợp đồng, Principal tới Phân tích" loading="lazy" />
-  <figcaption>Mỗi vai bắt đầu ngày làm việc ở một nhóm khác nhau.</figcaption>
+  <img src="/projects/fortify/renewal.jpg" alt="Trang Renewal của một hợp đồng bảo hiểm nhà tại Florida: kỳ sắp hết hạn có phí 3.510 đô la, kỳ mới 4.840 đô la, tăng 37,9%, nguy cơ cao; phía trên là sáu bước và hai mốc thông báo theo luật" loading="lazy" />
+  <figcaption>Trang chi tiết của một Renewal: kỳ sắp hết hạn và kỳ mới đặt cạnh nhau.</figcaption>
 </figure>
 
-Bốn vai dùng chung sitemap, mỗi vai thấy một phần. Producer bán hàng, ngày nào cũng mở Pipeline. Account Manager chăm khách trong kỳ, làm ở Service và Renewals. Principal là chủ đại lý, xem Reports và số liệu cả văn phòng. Admin lo cấu hình. Màn Today của mỗi vai một khác, dựng chung từ một bộ thành phần.
+## Tìm phương án ở hãng bảo hiểm khác
+
+Giả sử mức phí mới vượt quá khả năng chi trả của khách hàng, Account Manager có thể nhấn nút bắt đầu tìm hãng bảo hiểm khác ngay trên trang Renewal. Lúc này, Fortify tự động tạo một cơ hội bán hàng gắn với Renewal đó và giao cho Producer, kèm theo đầy đủ thông tin về khách hàng và hợp đồng. Producer tiến hành lấy báo giá từ các hãng bảo hiểm giống như khi bán một hợp đồng mới. Chỉ khác một điều: trong bảng so sánh báo giá luôn có sẵn một dòng ghi mức phí tái tục của hãng bảo hiểm hiện tại. Nhờ dòng này, mọi báo giá đều được đối chiếu với đúng số tiền mà khách hàng sắp phải trả.
 
 <figure class="shot">
-  <img src="/projects/fortify/object-model.vi.svg" alt="Object model: Lead qualify thành Account; Account có nhiều Contact, Opportunity và Service request; Opportunity có Quote theo từng hãng, quote thắng tạo Term đã ký; Policy chỉ đọc, đồng bộ từ phần mềm quản lý đại lý, và có nhiều Term; Term sinh Renewal trước ngày hết hạn; Service request có thể kèm Certificate hoặc Claim" loading="lazy" />
-  <figcaption>Policy nằm ở phần mềm của đại lý; Fortify đọc nó và lo phần việc xung quanh.</figcaption>
+  <img src="/projects/fortify/bao-gia.jpg" alt="Bảng báo giá của cơ hội bán hàng gắn với Renewal: dòng đầu là mức phí tái tục 4.840 đô la của hãng bảo hiểm hiện tại, hai hãng khác báo 4.120 và 3.890 đô la kèm mức chênh lệch, một hãng đang chờ phản hồi" loading="lazy" />
+  <figcaption>Bảng so sánh báo giá: dòng đầu luôn là mức phí tái tục của hãng bảo hiểm hiện tại.</figcaption>
 </figure>
 
-Khách mua bảo hiểm là người Việt, nhưng giao diện mặc định tiếng Anh. Người dùng Fortify là nhân viên đại lý, làm việc ở Mỹ, giao dịch với hãng bảo hiểm Mỹ, theo luật từng bang. Thuật ngữ, giấy tờ, tên các loại hợp đồng đều bằng tiếng Anh. Dịch giao diện ra tiếng Việt thì lúc làm việc với hãng, họ lại phải dịch ngược.
+Ở bản thiết kế đầu tiên, tôi đã xếp việc tìm hãng bảo hiểm khác vào chung nhóm với các quyết định, ngang hàng với lựa chọn tái tục như cũ. Khi rà soát lại cùng CEO, chúng tôi nhận thấy cách sắp xếp này chưa hợp lý. Bởi lẽ, sau khi đã tham khảo giá ở nhiều nơi, khách hàng vẫn hoàn toàn có thể ở lại với hãng bảo hiểm cũ nếu không nơi nào đưa ra mức phí tốt hơn. Do đó, tôi chuyển việc tìm hãng bảo hiểm khác thành một bước trong tiến trình của Renewal. Phần quyết định chỉ còn lại ba lựa chọn: tái tục như cũ, chuyển sang hãng bảo hiểm khác, hoặc không tái tục.
 
-## Hai quyết định về giao diện
+Trong thời gian Producer lấy báo giá, Account Manager có phải nhắn tin hỏi tiến độ không? Không cần, vì trang Renewal luôn cho biết đã có bao nhiêu báo giá và còn bao nhiêu ngày nữa thì hợp đồng hết hạn.
 
-Đại lý làm việc theo ngày hết hạn của hợp đồng. Mỗi dòng trong danh sách Accounts vì thế có một dải mười hai tháng, đánh dấu kỳ hạn nào hết vào tháng nào. Producer lướt một trang là thấy ba tháng tái tục sắp tới, khỏi mở từng khách. Dải này là chi tiết nhận diện ghi trong bản định hướng, vòng review nào cũng kiểm nó trước.
+## Thời hạn mười hai tháng
 
-Màu xanh chỉ dùng cho hành động. Giao diện mượn cách trình bày của dashboard dành cho lập trình viên: nền tĩnh, bảng dày, một màu nhấn. Chỗ nào xanh là chỗ bấm được. Trạng thái, rủi ro, giai đoạn thể hiện bằng cách khác, nên màn hình dày dữ liệu đến mấy vẫn thấy ngay bước tiếp theo. Trong cả dự án, AI phạm quy định này nhiều hơn mọi quy định khác.
+Tái tục không phải là mối quan tâm của riêng Account Manager. Producer cũng cần biết khách hàng nào của mình sắp đến hạn để chủ động hỏi thăm, còn chủ đại lý cần biết tháng nào có nhiều hợp đồng hết hạn cùng lúc. Vì lý do đó, trong danh sách khách hàng, tôi bổ sung vào mỗi dòng một dải mười hai tháng, trên đó đánh dấu hợp đồng nào sẽ hết hạn vào tháng nào. Chỉ cần lướt qua một trang, người dùng đã thấy được những khách hàng sắp đến hạn trong ba tháng tới mà không phải mở hồ sơ của từng người.
 
-## Prototype
+<figure class="shot">
+  <img src="/projects/fortify/accounts.jpg" alt="Danh sách Accounts ở vai trò Producer: mỗi dòng có một dải mười hai tháng với các vạch đánh dấu tháng hợp đồng hết hạn, hợp đồng sắp hết hạn có màu cam" loading="lazy" />
+  <figcaption>Danh sách khách hàng: mỗi dòng có một dải mười hai tháng đánh dấu tháng hợp đồng hết hạn.</figcaption>
+</figure>
 
-Bản prototype tại [crm.ontheshore.biz](https://crm.ontheshore.biz) dùng đúng giao diện của sản phẩm, chạy trên dữ liệu mẫu. File thiết kế ở [Figma](https://www.figma.com/design/ih4jWNE0Hdl5CyKJhlr6c8/Fortify---CRM). Trong prototype, mục View as cho đổi vai để xem mỗi vai thấy gì; menu Product mở ra story đứng sau từng màn hình.
+## Chạy thử một lượt tái tục trên prototype
+
+Prototype sử dụng đúng giao diện của sản phẩm thật, vận hành trên dữ liệu mẫu và có chức năng View as để chuyển đổi giữa các vai trò. Tôi cùng CEO đã dùng prototype này để chạy thử trọn vẹn một lượt tái tục. Chúng tôi chọn một hợp đồng bảo hiểm nhà có phí bảo hiểm tăng 38%. Liệu hệ thống có đưa hợp đồng này lên trước hay không? Ở vai trò Account Manager, chúng tôi thấy hợp đồng nằm trong nhóm nguy cơ cao, kèm theo lý do. Chúng tôi mở trang Renewal, đối chiếu hai kỳ, rồi chuyển giao cho Producer. Tiếp theo, chúng tôi chuyển sang vai trò Producer để lấy báo giá, sau đó quay lại vai trò Account Manager để ghi nhận quyết định của khách hàng. Cuối cùng, ở vai trò chủ đại lý, chúng tôi kiểm tra xem hợp đồng ấy được phản ánh như thế nào trong số liệu chung của cả văn phòng.
+
+## Hợp đồng nào đến hạn cũng có người phụ trách
+
+Giờ đây, Account Manager không còn phải mở danh sách ra rồi rà soát từng dòng. Mỗi sáng khi mở Fortify, những hợp đồng sắp hết hạn đã được sắp xếp sẵn thành từng công việc, trong đó các hợp đồng có nguy cơ cao nằm trên cùng và kèm theo lý do. Dù thuộc loại nào, hợp đồng cũng được đưa ra xử lý trước ngày hết hạn ít nhất một tháng rưỡi, đủ để đại lý tìm hãng bảo hiểm khác và hẹn gặp khách hàng.
+
+Về phía khách hàng, họ được chính đại lý thông báo việc tăng phí, kèm theo phương án lựa chọn, trước khi nhận được thông báo của hãng bảo hiểm.
+
+Việc tìm hãng bảo hiểm khác cũng đã có người chịu trách nhiệm rõ ràng. Account Manager chuyển giao cho Producer chỉ bằng một lần nhấn nút, và cả hai cùng theo dõi được số báo giá đã có cũng như số ngày còn lại. Còn chủ đại lý thì sao? Thay vì chờ đến báo cáo cuối kỳ, họ thấy được mỗi tháng có bao nhiêu hợp đồng đến hạn và bao nhiêu hợp đồng nguy cơ cao chưa được xử lý, vào lúc vẫn còn kịp can thiệp.
 
 ## Màn hình
 
 <div class="gallery" tabindex="0" role="region" aria-label="Màn hình, cuộn ngang">
   <figure class="shot">
-    <a href="/projects/accountkit/fortify-pipeline.png"><img src="/projects/accountkit/fortify-pipeline.png" alt="Bảng Pipeline năm giai đoạn và dải cảnh báo cần xử lý" loading="lazy" /></a>
-    <figcaption>1 / 6 · Pipeline: Opportunity theo giai đoạn, đánh dấu deal bị đọng</figcaption>
+    <a href="/projects/fortify/gallery-today.jpg"><img src="/projects/fortify/gallery-today.jpg" alt="Màn hình Today của Producer với pipeline cá nhân và các việc trong ngày" loading="lazy" /></a>
+    <figcaption>1 / 7 · Today: những việc cần làm trong ngày, thay đổi theo từng vai trò</figcaption>
   </figure>
   <figure class="shot">
-    <a href="/projects/accountkit/fortify-accounts.png"><img src="/projects/accountkit/fortify-accounts.png" alt="Danh sách Accounts có dải kỳ hạn ở mỗi dòng" loading="lazy" /></a>
-    <figcaption>2 / 6 · Accounts: toàn bộ khách, mỗi dòng có dải kỳ hạn 12 tháng</figcaption>
+    <a href="/projects/fortify/gallery-pipeline.jpg"><img src="/projects/fortify/gallery-pipeline.jpg" alt="Bảng Pipeline chia cơ hội bán hàng theo năm giai đoạn, phía trên có khung cảnh báo" loading="lazy" /></a>
+    <figcaption>2 / 7 · Pipeline: cơ hội bán hàng theo từng giai đoạn</figcaption>
   </figure>
   <figure class="shot">
-    <a href="/projects/accountkit/fortify-accounts-detail.png"><img src="/projects/accountkit/fortify-accounts-detail.png" alt="Trang Account của một hộ gia đình với các tab, task đang mở và liên hệ" loading="lazy" /></a>
-    <figcaption>3 / 6 · Account: policy, renewal, service và activity ở một chỗ</figcaption>
+    <a href="/projects/fortify/gallery-account.jpg"><img src="/projects/fortify/gallery-account.jpg" alt="Trang hồ sơ của một khách hàng hộ gia đình với các tab hợp đồng, tái tục, yêu cầu dịch vụ và hoạt động" loading="lazy" /></a>
+    <figcaption>3 / 7 · Account: toàn bộ thông tin của một khách hàng tại một nơi</figcaption>
   </figure>
   <figure class="shot">
-    <a href="/projects/accountkit/fortify-renewals.png"><img src="/projects/accountkit/fortify-renewals.png" alt="Danh sách Renewals với hạn hết, mức đổi phí và rủi ro" loading="lazy" /></a>
-    <figcaption>4 / 6 · Renewals: việc cần làm trước khi mỗi kỳ hạn hết</figcaption>
+    <a href="/projects/fortify/gallery-service.jpg"><img src="/projects/fortify/gallery-service.jpg" alt="Bảng Service chia yêu cầu dịch vụ theo trạng thái, kèm cảnh báo yêu cầu quá hạn" loading="lazy" /></a>
+    <figcaption>4 / 7 · Service: yêu cầu dịch vụ từ lúc tiếp nhận đến lúc hoàn tất</figcaption>
   </figure>
   <figure class="shot">
-    <a href="/projects/accountkit/fortify-service.png"><img src="/projects/accountkit/fortify-service.png" alt="Bảng yêu cầu Service" loading="lazy" /></a>
-    <figcaption>5 / 6 · Service: yêu cầu từ lúc nhận tới lúc xong</figcaption>
+    <a href="/projects/fortify/gallery-inbox.jpg?v=2"><img src="/projects/fortify/gallery-inbox.jpg?v=2" alt="Hộp thư Inbox gồm email, tin nhắn SMS và cuộc gọi với khách hàng; một email đang mở, khách hàng nhờ thêm chiếc xe mới vào hợp đồng bảo hiểm xe" loading="lazy" /></a>
+    <figcaption>5 / 7 · Inbox: email, tin nhắn và cuộc gọi với khách hàng</figcaption>
   </figure>
   <figure class="shot">
-    <a href="/projects/accountkit/fortify-reports.png"><img src="/projects/accountkit/fortify-reports.png" alt="Báo cáo Pipeline với thanh theo giai đoạn và lý do mất deal" loading="lazy" /></a>
-    <figcaption>6 / 6 · Reports: pipeline, retention và commission theo role</figcaption>
+    <a href="/projects/fortify/gallery-certificates.jpg"><img src="/projects/fortify/gallery-certificates.jpg" alt="Danh sách Certificates, các giấy chứng nhận bảo hiểm đã cấp và đang chờ duyệt" loading="lazy" /></a>
+    <figcaption>6 / 7 · Certificates: giấy chứng nhận bảo hiểm cấp cho khách hàng</figcaption>
+  </figure>
+  <figure class="shot">
+    <a href="/projects/fortify/gallery-reports.jpg"><img src="/projects/fortify/gallery-reports.jpg" alt="Báo cáo Retention về tỉ lệ giữ chân khách hàng của đại lý" loading="lazy" /></a>
+    <figcaption>7 / 7 · Reports: tỉ lệ giữ chân khách hàng của cả đại lý</figcaption>
   </figure>
 </div>
