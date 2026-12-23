@@ -11,7 +11,7 @@ facts:
   Công cụ: "Claude Code, Storybook, Figma"
   Phương pháp: "Shape Up, Wayfinder"
 order: 2
-draft: false
+draft: true
 ---
 
 AccountKit là công ty SaaS mảng kế toán ở Úc. CEO của AccountKit đặt cho team một kỳ vọng rõ ràng: dùng AI để đưa sản phẩm đến tay người dùng nhanh hơn. Khi nhìn lại quy trình cũ, tôi nhận ra chỗ chậm nhất không nằm ở developer mà nằm ở chính design process. CEO là người có ý tưởng nhưng chỉ truyền đạt bằng miệng, sau đó phải chờ rất lâu từ PO, BA và designer thì mới có một design prototype hoàn chỉnh để review. Vì vậy, đề xuất của tôi trong dự án là **trao khả năng thể hiện ý tưởng cho chính người nghĩ ra nó**, dưới dạng một prototype chạy được, thay vì một file Figma do tôi vẽ.
