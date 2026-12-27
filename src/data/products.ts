@@ -1,4 +1,4 @@
-/* Kiểm kê thật từ Figma Community @nguunguyen73, 23/11/2026.
+/* Kiểm kê thật từ Figma Community @nguunguyen73, 27/12/2026.
    Số liệu đọc trực tiếp từ trang profile.
    Thêm mục mới: thêm object vào đúng mảng, không cần sửa gì khác.
    Mục chưa dùng được (chưa có href) hiện nhãn "Đang phát triển", không bấm được, không tính vào số đã publish.
@@ -12,6 +12,7 @@ import type { ImageMetadata } from "astro";
 import circleCharts from "../assets/products/circle-charts.png";
 import basicCharts from "../assets/products/basic-charts.png";
 import polarisChart from "../assets/products/polaris-chart.png";
+import polarisUiTemplates from "../assets/products/polaris-ui-templates.png";
 import countryFlags from "../assets/products/country-flags.png";
 import marram from "../assets/products/marram.jpg";
 import kusabimaru from "../assets/products/kusabimaru-og.png";
@@ -36,7 +37,7 @@ const figmaTemplates: Item[] = [
     name: "Circle Charts",
     href: "https://www.figma.com/community/file/1227645405724568768/circle-charts",
     thumb: circleCharts,
-    uses: 73900,
+    uses: 74300,
     note: {
       vi: "Circle chart dựng sẵn cho dashboard. Mỗi chart giữ đúng tỉ lệ tròn 1:1 khi frame Auto Layout co giãn, nên đặt thẳng vào layout responsive mà không phải chỉnh lại.",
       en: "Ready-made circle charts for dashboards. Each chart stays a true 1:1 circle while its Auto Layout frame resizes, so it drops into a responsive layout as is.",
@@ -73,13 +74,33 @@ const figmaTemplates: Item[] = [
     },
   },
   {
+    name: "Polaris UI Templates",
+    thumb: polarisUiTemplates,
+    href: "https://www.figma.com/community/file/1717931363910500796/polaris-ui-templates",
+    uses: 5,
+    note: {
+      vi: "Thư viện Figma để thiết kế app nhúng trong Shopify admin: hơn 50 trang của một app mẫu, hơn 200 component và 700 variable, bám theo một codebase chạy thật.",
+      en: "A Figma library for embedded Shopify apps: 50+ pages of a sample app inside a mock of the admin, 200+ components and 700 variables, mirroring a working codebase.",
+    },
+  },
+  {
     name: "Marram Design System",
     thumb: marram,
     href: "https://www.figma.com/community/file/1703248516247985173/marram-design-system",
-    uses: 3,
+    uses: 4,
     note: {
       vi: "Phần Figma của design system Marram: 70 component và 11 foundation trên một lớp token lấy code làm gốc, mỗi trang component đều có specs và guidelines.",
       en: "The Figma side of the Marram design system: 70 components and 11 foundations on one layer of code-first tokens, with specs and guidelines on every component page.",
+    },
+  },
+  {
+    // Chưa có thumb: CDN của Figma chặn tải ảnh bìa bằng script; thêm file vào src/assets/products rồi gắn thumb.
+    name: "Polaris Visualizations",
+    href: "https://www.figma.com/community/file/1717908099061377413/polaris-visualizations",
+    free: true, // mới publish, chưa có lượt dùng; đổi sang uses khi có số
+    note: {
+      vi: "30 chart component cho app chạy trong Shopify admin, dựng lại từ các loại chart của trang Analytics. Mỗi chart là một tile co giãn theo frame, dùng variable và style.",
+      en: "30 chart components for apps in the Shopify admin, rebuilt from the chart types of its Analytics. Each is a tile that resizes with its frame, on variables and styles.",
     },
   },
 ];
