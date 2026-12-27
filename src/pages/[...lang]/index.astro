@@ -19,7 +19,7 @@ const projects = byLang(await getCollection("projects", (p) => !p.data.draft), l
   .sort(byYear);
 
 // Danh sách Products ở trang chủ: chọn tay, đúng thứ tự này.
-const products = ["Marram", "Circle Charts", "Kusabimaru"].map((n) => all.find((it) => it.name === n)!);
+const products = ["Circle Charts", "Kusabimaru"].map((n) => all.find((it) => it.name === n)!);
 
 // Featured: các slide cùng khung: tag, kicker "loại · chi tiết", mô tả 120–150 ký tự, một số liệu.
 type Slide = {
