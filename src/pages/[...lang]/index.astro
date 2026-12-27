@@ -19,7 +19,7 @@ const projects = byLang(await getCollection("projects", (p) => !p.data.draft), l
   .sort(byYear);
 
 // Danh sách Products ở trang chủ: chọn tay, đúng thứ tự này.
-const products = ["Marram", "Circle Charts", "Kusabimaru"].map((n) => all.find((it) => it.name === n)!);
+const products = ["Circle Charts", "Polaris Visualizations", "Kusabimaru"].map((n) => all.find((it) => it.name === n)!);
 
 // Featured: các slide cùng khung: tag, kicker "loại · chi tiết", mô tả 120–150 ký tự, một số liệu.
 type Slide = {
@@ -37,13 +37,24 @@ const top = all.find((it) => it.name === "Circle Charts")!;
 const project = (slug: string) => projects.find((p) => p.slug === slug)!;
 const marram = project("marram");
 const fortify = project("fortify");
-const designops = project("designops");
+const polaris = project("polaris-templates");
 const reCrm = project("real-estate-crm-mobile-app");
-// Danh sách Projects ở trang chủ: chọn tay, vẫn xếp theo năm.
-const homeProjects = projects.filter((p) =>
-  ["real-estate-crm-mobile-app", "designops", "fortify"].includes(p.slug)
-);
+// Danh sách Projects ở trang chủ: chọn tay, đúng thứ tự này.
+const homeProjects = [polaris, reCrm, fortify];
 const slides: Slide[] = [
+  {
+    tag: "Shopify",
+    kicker: `Project · ${polaris.data.year}`,
+    title: "Polaris UI Templates",
+    desc: t(
+      "Bộ template giao diện cho ứng dụng chạy trong trang quản trị Shopify, để team nhỏ đáp ứng sẵn yêu cầu thiết kế của huy hiệu Built for Shopify.",
+      "UI templates for apps inside the Shopify admin, so a small team meets the Built for Shopify design requirements from the very first screen."
+    ),
+    stat: { value: "50+", unit: t("trang, hơn 200 component", "pages, 200+ components") },
+    href: url(lang, `/projects/${polaris.slug}/`),
+    cta: t("Xem project", "View the project"),
+    cover: polaris.data.cover,
+  },
   {
     tag: t("App mobile", "Mobile app"),
     kicker: `Project · ${reCrm.data.year}`,
@@ -82,19 +93,6 @@ const slides: Slide[] = [
     href: url(lang, `/projects/${fortify.slug}/`),
     cta: t("Xem project", "View the project"),
     cover: fortify.data.cover,
-  },
-  {
-    tag: "DesignOps",
-    kicker: `Project · ${designops.data.year}`,
-    title: t("Xây một team design", "Building a design team"),
-    desc: t(
-      "Một team design tám người chưa có quy trình chung, mỗi bạn làm theo một cách riêng. Chúng tôi cùng xây dựng quy trình năm bước, có cửa kiểm ở giữa.",
-      "A design team of eight had no shared process, and every designer worked their own way. Together we built a five-step process with gates between steps."
-    ),
-    stat: { value: "27", unit: t("item DesignOps trong bản demo", "DesignOps items in the live demo") },
-    href: url(lang, `/projects/${designops.slug}/`),
-    cta: t("Xem project", "View the project"),
-    cover: designops.data.cover,
   },
   {
     tag: "Figma Community",
