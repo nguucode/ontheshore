@@ -107,16 +107,6 @@ const figmaTemplates: Item[] = [
 
 const apps: Item[] = [
   {
-    name: "Marram",
-    thumb: marram, // marram.ontheshore.biz chưa có og:image, dùng thumbnail Figma Community của Marram Design System
-    href: "https://marram.ontheshore.biz",
-    kind: "React UI kit",
-    note: {
-      vi: "UI kit React cho SaaS doanh nghiệp: CSS Modules trên một lớp design token sinh tự động từ code, tài liệu trên Storybook. Hiện đã có Button và Text Input.",
-      en: "A React UI kit for enterprise SaaS: CSS Modules over a design-token layer generated from code, documented in Storybook. Button and Text Input are ready so far.",
-    },
-  },
-  {
     name: "Kusabimaru",
     thumb: kusabimaru,
     href: "https://kusabimaru.ontheshore.biz",
