@@ -11,7 +11,7 @@ facts:
   Figma: "https://www.figma.com/community/file/1717931363910500796"
   Prototype: "https://claude.ai/artifact/4t3Rx6ySNNFuvgf2BpoBAa"
 order: 4
-draft: true
+draft: false
 ---
 
 Trên Shopify App Store, những ứng dụng được Shopify đánh giá là đạt chất lượng cao nhất sẽ được gắn huy hiệu Built for Shopify. Ứng dụng có huy hiệu này được xếp hạng cao hơn trong kết quả tìm kiếm, đồng thời còn được Shopify giới thiệu ngay trong trang quản trị của chủ cửa hàng. Vậy một ứng dụng cần đáp ứng những gì để được gắn huy hiệu? Bên cạnh các điều kiện về số lượt cài đặt, điểm đánh giá và tốc độ phản hồi, ứng dụng còn phải vượt qua một loạt yêu cầu về thiết kế, trong đó mỗi yêu cầu lại đi kèm một danh sách các lý do khiến ứng dụng bị từ chối. Trong khi đó, nhiều ứng dụng trên Shopify do những team nhỏ phát triển, có team thậm chí không có designer, và họ thường chỉ mở bản yêu cầu ra xem khi ứng dụng đã hoàn thiện. Tôi xây dựng bộ Polaris UI Templates để một team như vậy có thể bắt đầu công việc từ những màn hình đã đáp ứng sẵn các yêu cầu nói trên.
