@@ -1,11 +1,11 @@
 ---
 title: "DesignOps - Building a design team"
 role: "Senior Designer as Consultant"
-year: "2024"
+year: "2023"
 summary: "A design team of eight had no shared process, and every designer worked their own way. This is how we learned to work the same way, one step at a time."
 cover: "/projects/designops/cover.jpg"
 facts:
-  Year: "2024"
+  Year: "2023"
   Duration: "About 1 year"
   Role: "Senior Designer as Consultant"
   Prototype: "https://designops.ontheshore.biz"

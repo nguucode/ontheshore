@@ -1,11 +1,11 @@
 ---
 title: "Polaris UI Templates - Built for Shopify"
 role: "Senior Product Designer"
-year: "2023"
+year: "2025"
 summary: "Bộ template giao diện dành cho ứng dụng chạy trong trang quản trị Shopify, giúp team phát triển đáp ứng sẵn yêu cầu thiết kế của huy hiệu Built for Shopify ngay từ đầu."
 cover: "/projects/polaris-templates/cover.png"
 facts:
-  Năm: "2023"
+  Năm: "2025"
   Thời gian: "6 tháng"
   Vai trò: "Senior Product Designer"
   Figma: "https://www.figma.com/community/file/1717931363910500796"
