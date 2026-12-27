@@ -1,11 +1,11 @@
 ---
 title: "Fortify - Insurance CRM"
 role: "Senior UI/UX Designer"
-year: "2025"
+year: "2024"
 summary: "Hệ thống CRM cho một đại lý bảo hiểm của người Việt tại Mỹ, giúp nhân viên phát hiện sớm những hợp đồng sắp tăng phí khi tái tục để kịp tìm phương án khác cho khách hàng."
 cover: "/projects/fortify/cover.jpg"
 facts:
-  Năm: "2025"
+  Năm: "2024"
   Thời gian: "6 tháng"
   Vai trò: "Senior UI/UX Designer"
   Prototype: "https://crm.ontheshore.biz"

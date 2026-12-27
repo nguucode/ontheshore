@@ -1,11 +1,11 @@
 ---
 title: "DesignOps - Xây một team design"
 role: "Senior Designer as Consultant"
-year: "2024"
+year: "2023"
 summary: "Chuyện một team design tám người chưa có quy trình chung, mỗi bạn làm theo một cách riêng, và chúng tôi đã tập làm việc theo cùng một cách như thế nào."
 cover: "/projects/designops/cover.jpg"
 facts:
-  Năm: "2024"
+  Năm: "2023"
   Thời gian: "Khoảng 1 năm"
   Vai trò: "Senior Designer as Consultant"
   Prototype: "https://designops.ontheshore.biz"

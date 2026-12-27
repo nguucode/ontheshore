@@ -1,11 +1,11 @@
 ---
 title: "Marram - Design System"
 role: "Lead Product Designer"
-year: "2025"
+year: "2024"
 summary: "A design system shared across many projects, built for a design team that had never worked with one. Each project gets its own colors without touching a component."
 cover: "/projects/marram/cover.jpg"
 facts:
-  Year: "2025"
+  Year: "2024"
   Duration: "6 weeks"
   Role: "Lead Product Designer"
   GitHub: "https://github.com/nguucode/marram"

@@ -1,11 +1,11 @@
 ---
 title: "Fortify - Insurance CRM"
 role: "Senior UI/UX Designer"
-year: "2025"
+year: "2024"
 summary: "A CRM for a Vietnamese-founded insurance agency in the US. It helps staff spot policies whose premium will rise at renewal, in time to find the client another option."
 cover: "/projects/fortify/cover.jpg"
 facts:
-  Year: "2025"
+  Year: "2024"
   Duration: "6 months"
   Role: "Senior UI/UX Designer"
   Prototype: "https://crm.ontheshore.biz"

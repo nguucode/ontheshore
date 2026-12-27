@@ -1,11 +1,11 @@
 ---
 title: "Marram - Design System"
 role: "Lead Product Designer"
-year: "2025"
+year: "2024"
 summary: "Design system dùng chung cho nhiều dự án, dựng cho một team design trước đó chưa từng làm việc với design system. Mỗi dự án có màu sắc riêng mà không phải sửa component."
 cover: "/projects/marram/cover.jpg"
 facts:
-  Năm: "2025"
+  Năm: "2024"
   Thời gian: "6 tuần"
   Vai trò: "Lead Product Designer"
   GitHub: "https://github.com/nguucode/marram"
