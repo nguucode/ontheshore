@@ -4,7 +4,7 @@ import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
 import portrait from "../../assets/portrait.png";
 import { getLang, langPaths, T, url } from "../../i18n";
-import { compact, totalUses } from "../../data/products";
+import { compact, totalPublished, totalUses } from "../../data/products";
 import { email, linkedin, phone } from "../../data/contact";
 import { community, experience, jobTitle, skills, summary } from "../../data/cv";
 
@@ -23,11 +23,11 @@ const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(
 const companyImage = (company: string) =>
   Object.entries(companyImages).find(([path]) => path.split("/").pop()!.replace(/\.\w+$/, "") === slug(company))?.[1].default;
 
-// Số năm và 5 design system/sản phẩm: sếp cung cấp 2026-10-01; 12 domain theo danh sách Domains trong cv.ts (2026-10-02). Lượt dùng template tính từ src/data/products.ts.
+// Số năm: sếp cung cấp 2026-10-01; số design system/sản phẩm đếm từ src/data/products.ts (mục đã publish); 12 domain theo danh sách Domains trong cv.ts (2026-10-02). Lượt dùng template tính từ src/data/products.ts.
 const facts = [
   { n: "7", label: t("năm làm product design", "years in product design") },
   { n: "12", label: t("domain, từ fintech, banking, ERP tới healthcare, logistics và IoT", "domains, from fintech, banking and ERP to healthcare, logistics and IoT") },
-  { n: "5", label: t("design system và sản phẩm đang duy trì", "design systems and products maintained") },
+  { n: String(totalPublished), label: t("design system và sản phẩm đang duy trì", "design systems and products maintained") },
   { n: compact(totalUses), label: t("lượt dùng các Figma template", "uses of the Figma templates") },
 ];
 ---
