@@ -12,6 +12,7 @@ import type { ImageMetadata } from "astro";
 import circleCharts from "../assets/products/circle-charts.png";
 import basicCharts from "../assets/products/basic-charts.png";
 import polarisChart from "../assets/products/polaris-chart.png";
+import polarisVisualizations from "../assets/products/polaris-visualizations.png";
 import polarisUiTemplates from "../assets/products/polaris-ui-templates.png";
 import countryFlags from "../assets/products/country-flags.png";
 import marram from "../assets/products/marram.jpg";
@@ -94,8 +95,8 @@ const figmaTemplates: Item[] = [
     },
   },
   {
-    // Chưa có thumb: CDN của Figma chặn tải ảnh bìa bằng script; thêm file vào src/assets/products rồi gắn thumb.
     name: "Polaris Visualizations",
+    thumb: polarisVisualizations,
     href: "https://www.figma.com/community/file/1717908099061377413/polaris-visualizations",
     free: true, // mới publish, chưa có lượt dùng; đổi sang uses khi có số
     note: {
