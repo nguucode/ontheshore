@@ -6,7 +6,7 @@
 type Text = { vi: string; en: string };
 
 // Chức danh hiển thị: tiêu đề trang, schema, About và CV PDF.
-export const jobTitle = "Senior Product Designer, UI/UX";
+export const jobTitle = "Product Designer, UI/UX";
 
 export type Job = {
   when: string;
